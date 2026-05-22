@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GO by MOJO — Investor Pitch</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #00DC82;
+  --green-10: rgba(0,220,130,0.10);
+  --green-15: rgba(0,220,130,0.15);
+  --green-25: rgba(0,220,130,0.25);
+  --blue: #03abed;
+  --pink: #ff0066;
+  --purple: #bd82ff;
+  --yellow: #ffc728;
+  --orange: #fd7730;
+  --bg: #0a0a0a;
+  --bg2: #0d0d10;
+  --card: #111111;
+  --card2: #161618;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.14);
+  --dim: #c8c8c8;
+  --faint: #888888;
+  --very-faint: #555;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg); color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { font-size: 15px; line-height: 1.6; }
+
+/* ==================== DECK CONTAINER ==================== */
+.deck {
+  position: relative; width: 100vw; height: 100vh; overflow: hidden;
+}
+
+.slide {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 70px 80px 90px;
+  opacity: 0; visibility: hidden;
+  transform: translateX(40px);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+  overflow-y: auto;
+}
+.slide.active {
+  opacity: 1; visibility: visible; transform: translateX(0);
+}
+.slide.prev { transform: translateX(-40px); }
+
+.slide-inner {
+  max-width: 1280px; margin: 0 auto; width: 100%;
+  display: flex; flex-direction: column; flex: 1;
+}
+
+/* ==================== HEADER STRIP ==================== */
+.deck-header {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 56px; z-index: 100;
+  background: rgba(10,10,10,0.7); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px;
+}
+.brand {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 4px; color: var(--green);
+  display: flex; align-items: center; gap: 12px;
+}
+.brand .sub {
+  color: #fff; font-size: 10px; letter-spacing: 2.5px; opacity: 0.45; font-family: 'JetBrains Mono';
+}
+.brand-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 12px var(--green); }
+.header-right {
+  display: flex; align-items: center; gap: 24px;
+  font-family: 'JetBrains Mono'; font-size: 10px; letter-spacing: 2px; color: var(--faint);
+  text-transform: uppercase;
+}
+.conf-pill {
+  padding: 4px 10px; border: 1px solid rgba(255,0,102,0.3); border-radius: 12px;
+  color: var(--pink); font-size: 9px; letter-spacing: 2px;
+}
+
+/* ==================== FOOTER NAV ==================== */
+.deck-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+  background: rgba(10,10,10,0.85); backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px; z-index: 100;
+}
+.nav-btn {
+  background: transparent; border: 1px solid var(--border);
+  color: #fff; padding: 8px 16px; border-radius: 20px;
+  font-family: 'JetBrains Mono'; font-size: 11px; letter-spacing: 1.5px;
+  cursor: pointer; transition: all 0.2s; text-transform: uppercase;
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-btn:hover { background: var(--green-10); border-color: var(--green); color: var(--green); }
+.nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.nav-btn:disabled:hover { background: transparent; border-color: var(--border); color: #fff; }
+
+.dots { display: flex; gap: 6px; }
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255,255,255,0.18); cursor: pointer; transition: all 0.2s;
+}
+.dot:hover { background: rgba(255,255,255,0.4); }
+.dot.active { background: var(--green); width: 24px; border-radius: 4px; box-shadow: 0 0 8px var(--green); }
+
+.slide-counter {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 18px; letter-spacing: 3px; color: var(--green);
+}
+.slide-counter span { color: var(--faint); font-size: 13px; }
+
+/* ==================== TYPOGRAPHY ==================== */
+.slide-num {
+  font-family: 'JetBrains Mono'; font-size: 11px; letter-spacing: 4px;
+  color: var(--green); margin-bottom: 16px; text-transform: uppercase;
+}
+.slide-num .sep { color: var(--very-faint); margin: 0 10px; }
+.slide-num .label { color: var(--faint); }
+
+h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(56px, 7vw, 112px);
+  font-weight: 900;
+  letter-spacing: -0.03em; line-height: 0.95;
+  margin-bottom: 24px;
+}
+h1 .accent { color: var(--green); }
+h1 .accent-b { color: var(--blue); }
+h1 .accent-y { color: var(--yellow); }
+h1 .accent-p { color: var(--pink); }
+
+h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(40px, 5vw, 76px);
+  font-weight: 900;
+  letter-spacing: -0.025em; line-height: 1.0;
+  margin-bottom: 20px;
+}
+h2 .accent { color: var(--green); }
+h2 .accent-b { color: var(--blue); }
+h2 .accent-y { color: var(--yellow); }
+h2 .accent-p { color: var(--pink); }
+h2 .accent-pu { color: var(--purple); }
+
+h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.2px; }
+h3.kicker {
+  font-family: 'JetBrains Mono'; font-size: 11px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--green); margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.lede {
+  font-size: clamp(17px, 1.5vw, 22px); color: var(--dim);
+  line-height: 1.6; max-width: 880px; margin-bottom: 40px; font-weight: 300;
+}
+.lede strong { color: #fff; font-weight: 600; }
+.lede .hl { color: var(--green); font-weight: 600; }
+
+.body-text { font-size: 14px; color: var(--dim); line-height: 1.7; }
+
+/* ==================== CARDS / GRIDS ==================== */
+.grid { display: grid; gap: 20px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.g5 { grid-template-columns: repeat(5, 1fr); }
+.g23 { grid-template-columns: 2fr 3fr; }
+.g32 { grid-template-columns: 3fr 2fr; }
+
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px;
+  transition: all 0.25s;
+  position: relative; overflow: hidden;
+}
+.card:hover { background: var(--card2); border-color: var(--border-strong); transform: translateY(-2px); }
+.card.t-g { border-top: 3px solid var(--green); }
+.card.t-b { border-top: 3px solid var(--blue); }
+.card.t-y { border-top: 3px solid var(--yellow); }
+.card.t-p { border-top: 3px solid var(--pink); }
+.card.t-pu { border-top: 3px solid var(--purple); }
+.card.t-o { border-top: 3px solid var(--orange); }
+
+/* KPI cards */
+.kpi { text-align: center; padding: 28px 20px; }
+.kpi-lab {
+  font-family: 'JetBrains Mono'; font-size: 10px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--faint); margin-bottom: 8px;
+}
+.kpi-val {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: clamp(40px, 4vw, 56px);
+  letter-spacing: 1px; line-height: 1; margin-bottom: 6px;
+}
+.kpi-val.g { color: var(--green); }
+.kpi-val.b { color: var(--blue); }
+.kpi-val.y { color: var(--yellow); }
+.kpi-val.p { color: var(--pink); }
+.kpi-val.pu { color: var(--purple); }
+.kpi-val.o { color: var(--orange); }
+.kpi-sub {
+  font-size: 11px; color: var(--faint); font-family: 'JetBrains Mono';
+  letter-spacing: 0.5px;
+}
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  text-align: left; padding: 12px 14px;
+  font-family: 'JetBrains Mono'; font-size: 10px; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--faint); border-bottom: 2px solid var(--border);
+}
+td { padding: 12px 14px; border-bottom: 1px solid var(--border); color: var(--dim); }
+td.bold { color: #fff; font-weight: 700; }
+.hl-row { background: var(--green-10); }
+.hl-row td { color: #fff; }
+.g-text { color: var(--green); }
+.b-text { color: var(--blue); }
+.p-text { color: var(--pink); }
+.y-text { color: var(--yellow); }
+
+/* Callout */
+.callout {
+  padding: 18px 22px; border-left: 3px solid var(--green);
+  border-radius: 0 10px 10px 0;
+  background: var(--green-10);
+  font-size: 14px; color: var(--dim); line-height: 1.6;
+  margin: 8px 0;
+}
+.callout strong { color: var(--green); }
+.callout.y { border-left-color: var(--yellow); background: rgba(255,199,40,0.08); }
+.callout.y strong { color: var(--yellow); }
+.callout.p { border-left-color: var(--pink); background: rgba(255,0,102,0.08); }
+.callout.p strong { color: var(--pink); }
+
+/* Pills */
+.pill {
+  display: inline-block; padding: 5px 12px; border-radius: 16px;
+  font-family: 'JetBrains Mono'; font-size: 10px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+}
+.pill.g { background: var(--green-15); color: var(--green); border: 1px solid rgba(0,220,130,0.3); }
+.pill.b { background: rgba(3,171,237,0.15); color: var(--blue); border: 1px solid rgba(3,171,237,0.3); }
+.pill.y { background: rgba(255,199,40,0.15); color: var(--yellow); border: 1px solid rgba(255,199,40,0.3); }
+.pill.p { background: rgba(255,0,102,0.15); color: var(--pink); border: 1px solid rgba(255,0,102,0.3); }
+.pill.pu { background: rgba(189,130,255,0.15); color: var(--purple); border: 1px solid rgba(189,130,255,0.3); }
+
+/* ==================== SLIDE-SPECIFIC ==================== */
+
+/* SLIDE 1 — HERO */
+.hero-slide {
+  background: radial-gradient(ellipse 80% 60% at 20% 40%, rgba(0,220,130,0.08), transparent),
+              radial-gradient(ellipse 60% 50% at 80% 70%, rgba(3,171,237,0.05), transparent),
+              var(--bg);
+  justify-content: center;
+}
+.hero-slide .slide-inner { justify-content: center; }
+.hero-mark {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: clamp(96px, 11vw, 168px);
+  letter-spacing: -0.04em; line-height: 0.9; margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--green) 0%, #6ef0b1 50%, var(--blue) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-mark .by { color: #fff; font-size: 0.25em; vertical-align: super; opacity: 0.5; letter-spacing: 4px; }
+.hero-tag {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: clamp(36px, 4.2vw, 64px);
+  letter-spacing: -0.025em; color: #fff; line-height: 1.05; margin-bottom: 24px;
+  max-width: 1100px; text-transform: uppercase;
+}
+.hero-tag .accent { color: var(--green); }
+.hero-sub {
+  font-size: 17px; color: var(--dim); max-width: 760px; line-height: 1.7;
+  margin-bottom: 56px; font-weight: 300;
+}
+.hero-stats { display: flex; gap: 56px; flex-wrap: wrap; margin-top: 16px; }
+.hero-stat .num {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 56px; letter-spacing: 1px; line-height: 1;
+}
+.hero-stat .num.g { color: var(--green); }
+.hero-stat .num.b { color: var(--blue); }
+.hero-stat .num.y { color: var(--yellow); }
+.hero-stat .num.p { color: var(--pink); }
+.hero-stat .lab {
+  font-family: 'JetBrains Mono'; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 2.5px;
+  color: var(--faint); margin-top: 4px;
+}
+
+/* SLIDE 2 — PIVOT */
+.pivot-flow {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px;
+  align-items: stretch; margin-top: 16px;
+}
+.pivot-side {
+  padding: 28px; border-radius: 14px; border: 1px solid var(--border);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.pivot-side.before { background: rgba(255,0,102,0.05); border-color: rgba(255,0,102,0.2); }
+.pivot-side.after { background: var(--green-10); border-color: rgba(0,220,130,0.3); }
+.pivot-arrow {
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 64px; color: var(--green);
+}
+.pivot-headline {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 32px; letter-spacing: 2px;
+  margin-bottom: 14px; line-height: 1.1;
+}
+.pivot-headline.before { color: var(--pink); }
+.pivot-headline.after { color: var(--green); }
+.pivot-list { list-style: none; font-size: 13px; color: var(--dim); line-height: 1.9; }
+.pivot-list li::before { content: '→ '; color: var(--green); font-weight: bold; }
+.pivot-list.before li::before { content: '✗ '; color: var(--pink); }
+
+/* SLIDE 3 — TAM */
+.tam-viz {
+  display: flex; align-items: flex-end; gap: 12px;
+  height: 240px; margin: 24px 0;
+}
+.tam-bar {
+  flex: 1; border-radius: 8px 8px 0 0; position: relative;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 16px; transition: all 0.3s;
+}
+.tam-bar:hover { transform: translateY(-4px); }
+.tam-bar .tam-num {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 40px; letter-spacing: 1px; color: #fff; line-height: 1;
+}
+.tam-bar .tam-lab {
+  font-family: 'JetBrains Mono'; font-size: 10px; letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.7); margin-top: 4px; text-transform: uppercase;
+}
+
+/* SLIDE — Competitor pricing chart */
+.price-chart { margin: 24px 0; }
+.price-row {
+  display: grid; grid-template-columns: 200px 1fr 120px;
+  align-items: center; gap: 16px; margin-bottom: 12px;
+  padding: 14px 16px; background: var(--card); border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.price-row.hl { background: var(--green-10); border-color: rgba(0,220,130,0.3); }
+.price-name { font-weight: 600; font-size: 14px; }
+.price-name .desc { display: block; font-size: 11px; color: var(--faint); font-weight: 400; margin-top: 2px; font-family: 'JetBrains Mono'; letter-spacing: 0.5px;}
+.price-bar-track {
+  display: flex; align-items: center;
+  height: 28px; background: rgba(255,255,255,0.04); border-radius: 6px;
+  position: relative; overflow: hidden;
+}
+.price-bar-fill {
+  height: 100%; border-radius: 6px 0 0 6px;
+  flex-shrink: 0;
+}
+.price-bar-fill.g { background: linear-gradient(90deg, var(--green), #6ef0b1); }
+.price-bar-fill.b { background: linear-gradient(90deg, var(--blue), #6ad4f5); }
+.price-bar-fill.y { background: linear-gradient(90deg, var(--yellow), #ffdd80); }
+.price-bar-fill.p { background: linear-gradient(90deg, var(--pink), #ff5599); }
+.bar-label {
+  margin-left: 12px;
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 16px; letter-spacing: 1px;
+  font-weight: 600; white-space: nowrap;
+  color: #fff;
+}
+.bar-label.g { color: var(--green); }
+.bar-label.b { color: var(--blue); }
+.bar-label.y { color: var(--yellow); }
+.bar-label.p { color: #ff5599; }
+.price-multiplier {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 24px; letter-spacing: 1px;
+  text-align: right; color: var(--pink);
+}
+.price-multiplier.g { color: var(--green); }
+
+/* Tech stack module */
+.tech-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+.tech-side h3 { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 2px; margin-bottom: 14px; }
+.tech-list { list-style: none; }
+.tech-list li {
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px; font-size: 13px;
+}
+.tech-list li::before { content: '◆'; color: var(--green); font-size: 10px; }
+
+/* Funds breakdown */
+.funds-bar {
+  display: flex; height: 64px; border-radius: 10px; overflow: hidden;
+  margin: 20px 0 32px; border: 1px solid var(--border);
+}
+.funds-seg {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 18px; letter-spacing: 1px;
+  color: #000; font-weight: 700; position: relative;
+}
+.funds-seg.viral { background: var(--green); }
+.funds-seg.sales { background: var(--blue); }
+.funds-seg.burn { background: var(--yellow); }
+.funds-seg.wc { background: var(--purple); }
+.funds-seg.cont { background: var(--orange); }
+.funds-seg .pc { font-size: 11px; font-family: 'JetBrains Mono'; opacity: 0.7; letter-spacing: 1.5px; }
+
+/* Moat cards — punchy grid layout */
+.moats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.moat-card-v2 {
+  background: linear-gradient(180deg, #131316, #0e0e11);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  min-height: 230px;
+  transition: all 0.2s;
+}
+.moat-card-v2:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+.moat-card-v2::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; opacity: 0.7;
+}
+.moat-card-v2.m-g::before { background: linear-gradient(90deg, transparent, var(--green), transparent); }
+.moat-card-v2.m-b::before { background: linear-gradient(90deg, transparent, var(--blue), transparent); }
+.moat-card-v2.m-pu::before { background: linear-gradient(90deg, transparent, var(--purple), transparent); }
+.moat-card-v2.m-y::before { background: linear-gradient(90deg, transparent, var(--yellow), transparent); }
+.moat-card-v2.m-o::before { background: linear-gradient(90deg, transparent, var(--orange), transparent); }
+
+.mv-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 12px;
+}
+.mv-num {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 64px;
+  letter-spacing: 1px; line-height: 0.85;
+  background-clip: text; -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.m-g .mv-num { background-image: linear-gradient(135deg, var(--green), rgba(0,220,130,0.35)); }
+.m-b .mv-num { background-image: linear-gradient(135deg, var(--blue), rgba(3,171,237,0.35)); }
+.m-pu .mv-num { background-image: linear-gradient(135deg, var(--purple), rgba(189,130,255,0.35)); }
+.m-y .mv-num { background-image: linear-gradient(135deg, var(--yellow), rgba(255,199,40,0.35)); }
+.m-o .mv-num { background-image: linear-gradient(135deg, var(--orange), rgba(253,119,48,0.35)); }
+
+.mv-tag {
+  font-family: 'JetBrains Mono'; font-size: 9px;
+  letter-spacing: 1.8px; text-transform: uppercase;
+  font-weight: 600; padding-top: 6px; text-align: right;
+}
+.m-g .mv-tag { color: var(--green); }
+.m-b .mv-tag { color: var(--blue); }
+.m-pu .mv-tag { color: var(--purple); }
+.m-y .mv-tag { color: var(--yellow); }
+.m-o .mv-tag { color: var(--orange); }
+
+.mv-headline {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 26px;
+  letter-spacing: 1.5px; line-height: 1.05;
+  color: #fff; margin-bottom: 10px;
+}
+.mv-proof {
+  font-size: 12.5px; color: var(--dim);
+  line-height: 1.5; margin-bottom: 12px;
+}
+.mv-proof strong { color: #fff; }
+.mv-stat {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-family: 'JetBrains Mono'; font-size: 9px;
+  letter-spacing: 1.6px; text-transform: uppercase;
+  font-weight: 600;
+}
+.m-g .mv-stat { color: var(--green); }
+.m-b .mv-stat { color: var(--blue); }
+.m-pu .mv-stat { color: var(--purple); }
+.m-y .mv-stat { color: var(--yellow); }
+.m-o .mv-stat { color: var(--orange); }
+
+/* Featured 5th moat */
+.moat-feature {
+  display: grid;
+  grid-template-columns: 120px 1fr 220px;
+  gap: 24px; align-items: center;
+  background: linear-gradient(135deg, rgba(253,119,48,0.10), rgba(255,199,40,0.04));
+  border: 1px solid rgba(253,119,48,0.35);
+  border-radius: 16px;
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  position: relative; overflow: hidden;
+}
+.moat-feature::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--orange), var(--yellow), transparent);
+  opacity: 0.8;
+}
+.mf-num {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 96px;
+  letter-spacing: 1px; line-height: 0.85;
+  background: linear-gradient(135deg, var(--orange), var(--yellow));
+  background-clip: text; -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.mf-content { display: flex; flex-direction: column; gap: 6px; }
+.mf-tag {
+  font-family: 'JetBrains Mono'; font-size: 10px;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--orange); font-weight: 600;
+}
+.mf-tag .new-pill {
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  background: var(--orange); color: #000; margin-left: 8px;
+  font-size: 8.5px; letter-spacing: 1.5px;
+}
+.mf-headline {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 36px;
+  letter-spacing: 2px; line-height: 1; color: #fff;
+}
+.mf-proof { font-size: 13.5px; color: var(--dim); line-height: 1.55; max-width: 640px; }
+.mf-proof strong { color: #fff; }
+.mf-stat-box {
+  text-align: center; padding: 16px 12px;
+  background: rgba(255,199,40,0.08);
+  border: 1px solid rgba(255,199,40,0.25);
+  border-radius: 12px;
+}
+.mf-stat-num {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 28px;
+  letter-spacing: 1px; color: var(--yellow); line-height: 1;
+}
+.mf-stat-lab {
+  font-family: 'JetBrains Mono'; font-size: 9px;
+  letter-spacing: 1.5px; color: var(--dim);
+  text-transform: uppercase; margin-top: 6px;
+}
+
+/* Returns viz */
+.returns-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.return-card {
+  background: var(--card); padding: 28px 20px; border-radius: 14px;
+  text-align: center; border: 1px solid var(--border);
+  transition: all 0.25s;
+}
+.return-card:hover { transform: translateY(-4px); border-color: var(--green); box-shadow: 0 8px 24px rgba(0,220,130,0.15); }
+.return-card .lens { font-family: 'JetBrains Mono'; font-size: 10px; letter-spacing: 2px; color: var(--faint); text-transform: uppercase; margin-bottom: 12px; }
+.return-card .val { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 44px; letter-spacing: 1px; }
+.return-card .basis { font-size: 11px; color: var(--faint); margin-top: 8px; font-family: 'JetBrains Mono'; }
+.return-card.faint .val { color: var(--faint); }
+.return-card.g .val { color: var(--green); }
+.return-card.pu .val { color: var(--purple); }
+.return-card.b .val { color: var(--blue); }
+.return-card.featured { background: linear-gradient(135deg, rgba(0,220,130,0.12), rgba(3,171,237,0.05)); border-color: var(--green); }
+
+/* The Bet — money in vs money out */
+.bet-flow {
+  display: grid; grid-template-columns: 1fr 140px 1fr;
+  gap: 0; align-items: stretch; margin: 16px 0 32px;
+}
+.bet-side {
+  padding: 32px 36px; border-radius: 16px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.bet-side.bet-in {
+  background: linear-gradient(135deg, rgba(255,199,40,0.08), rgba(255,199,40,0.02));
+  border: 1px solid rgba(255,199,40,0.3);
+}
+.bet-side.bet-out {
+  background: linear-gradient(135deg, rgba(0,220,130,0.14), rgba(3,171,237,0.06));
+  border: 1px solid rgba(0,220,130,0.45);
+  box-shadow: 0 0 40px rgba(0,220,130,0.12);
+}
+.bet-tag {
+  font-family: 'JetBrains Mono'; font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 14px;
+}
+.bet-in .bet-tag { color: var(--yellow); }
+.bet-out .bet-tag { color: var(--green); }
+.bet-num {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: clamp(56px, 6vw, 92px);
+  letter-spacing: 2px; line-height: 0.95; margin-bottom: 14px;
+}
+.bet-in .bet-num { color: var(--yellow); }
+.bet-out .bet-num {
+  background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.bet-cap {
+  font-size: 13px; color: var(--dim); line-height: 1.5;
+}
+.bet-arrow {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 0 12px;
+}
+.bet-arrow-line {
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--yellow), var(--green));
+  position: relative;
+}
+.bet-arrow-line::after {
+  content: ''; position: absolute; right: -4px; top: -7px;
+  border-left: 12px solid var(--green); border-top: 8px solid transparent; border-bottom: 8px solid transparent;
+}
+.bet-arrow-label {
+  font-family: 'JetBrains Mono'; font-size: 10px; letter-spacing: 3px;
+  color: var(--faint); text-transform: uppercase; margin-top: 14px;
+}
+
+/* Vision title */
+.big-stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin: 32px 0; }
+.big-stat {
+  padding: 32px 24px; background: var(--card); border-radius: 16px;
+  border: 1px solid var(--border);
+}
+.big-stat .lab { font-family: 'JetBrains Mono'; font-size: 11px; letter-spacing: 2.5px; color: var(--faint); text-transform: uppercase; margin-bottom: 12px; }
+.big-stat .val { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 72px; letter-spacing: 1px; line-height: 1; }
+.big-stat .desc { color: var(--dim); font-size: 13px; margin-top: 10px; line-height: 1.5; }
+
+/* CLOSE */
+.close-cta {
+  text-align: center; padding: 48px 32px;
+  background: linear-gradient(135deg, rgba(0,220,130,0.08), rgba(3,171,237,0.04));
+  border: 1px solid rgba(0,220,130,0.25);
+  border-radius: 20px; margin-top: 24px;
+}
+.close-cta .head { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 56px; letter-spacing: 3px; line-height: 1; margin-bottom: 14px; }
+.close-cta .head .accent { color: var(--green); }
+.close-cta .sub { font-size: 16px; color: var(--dim); max-width: 700px; margin: 0 auto; line-height: 1.6; }
+
+/* Background patterns */
+.bg-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.4;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, #000, transparent);
+}
+
+/* Mini product mockups inside audience cards */
+.aud-mockup {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.aud-mockup-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  font-family: 'JetBrains Mono'; font-size: 9px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--faint);
+}
+.aud-mockup-head .pulse { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 6px; }
+.brands-card .aud-mockup-head .pulse { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.customers-card .aud-mockup-head .pulse { background: var(--blue); box-shadow: 0 0 6px var(--blue); }
+.partners-card .aud-mockup-head .pulse { background: var(--yellow); box-shadow: 0 0 6px var(--yellow); }
+
+.mp-row {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.mp-lab {
+  font-family: 'JetBrains Mono'; font-size: 9px;
+  letter-spacing: 1px; color: var(--faint); text-transform: uppercase;
+}
+.mp-val { color: #fff; font-size: 11px; font-weight: 600; }
+
+.mp-bar {
+  height: 4px; background: rgba(255,255,255,0.08);
+  border-radius: 2px; overflow: hidden;
+}
+.mp-bar-fill { height: 100%; border-radius: 2px; }
+
+.mp-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.mp-mini {
+  padding: 8px 10px; background: rgba(255,255,255,0.03);
+  border-radius: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.mp-mini-lab {
+  font-family: 'JetBrains Mono'; font-size: 8px;
+  letter-spacing: 1px; color: var(--faint); text-transform: uppercase;
+}
+.mp-mini-val {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 20px;
+  color: #fff; letter-spacing: 1px; line-height: 1;
+}
+.mp-mini-trend {
+  font-family: 'JetBrains Mono'; font-size: 8.5px;
+  letter-spacing: 0.5px;
+}
+.brands-card .mp-mini-trend { color: var(--green); }
+.customers-card .mp-mini-trend { color: var(--blue); }
+.partners-card .mp-mini-trend { color: var(--yellow); }
+
+.mp-bubble {
+  padding: 5px 9px; border-radius: 7px; font-size: 10.5px;
+  line-height: 1.4; max-width: 88%;
+}
+.mp-bubble.ai {
+  background: rgba(3,171,237,0.12); color: #fff;
+  border: 1px solid rgba(3,171,237,0.3);
+  align-self: flex-start;
+}
+.mp-bubble.user {
+  background: rgba(255,255,255,0.05); color: #fff;
+  border: 1px solid var(--border);
+  align-self: flex-end;
+}
+.mp-bubble .who {
+  display: block; font-family: 'JetBrains Mono';
+  font-size: 8px; letter-spacing: 1.2px;
+  color: var(--blue); text-transform: uppercase; margin-bottom: 2px;
+}
+.mp-bubble.user .who { color: var(--faint); }
+
+.mp-async {
+  text-align: center; font-family: 'JetBrains Mono';
+  font-size: 8px; letter-spacing: 1.5px;
+  color: var(--yellow); text-transform: uppercase;
+  padding: 2px 0;
+}
+
+.mp-ai-suggest {
+  padding: 7px 10px; border-radius: 7px;
+  background: rgba(255,199,40,0.08);
+  border: 1px dashed rgba(255,199,40,0.35);
+  color: #fff; font-size: 10.5px; line-height: 1.4;
+}
+.mp-ai-tag {
+  font-family: 'JetBrains Mono'; font-size: 8px;
+  letter-spacing: 1.2px; color: var(--yellow);
+  text-transform: uppercase; display: block; margin-bottom: 3px;
+}
+
+.mp-voice-mini {
+  display: inline-flex; align-items: center; gap: 2px;
+  height: 14px; vertical-align: middle; margin-right: 6px;
+}
+.mp-voice-mini .vb {
+  width: 2px; background: var(--blue); border-radius: 1px;
+  animation: wave 1.2s ease-in-out infinite;
+}
+.mp-voice-mini .vb:nth-child(1){animation-delay:0s;}
+.mp-voice-mini .vb:nth-child(2){animation-delay:0.1s;}
+.mp-voice-mini .vb:nth-child(3){animation-delay:0.2s;}
+.mp-voice-mini .vb:nth-child(4){animation-delay:0.15s;}
+.mp-voice-mini .vb:nth-child(5){animation-delay:0.05s;}
+
+/* Journey arrows for brands card */
+.mp-journey {
+  display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  gap: 4px; align-items: center;
+}
+.mp-step {
+  text-align: center; padding: 6px 4px;
+  background: rgba(0,220,130,0.08);
+  border: 1px solid rgba(0,220,130,0.25);
+  border-radius: 6px;
+}
+.mp-step-num {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 16px;
+  color: var(--green); letter-spacing: 0.5px; line-height: 1;
+}
+.mp-step-lab {
+  font-family: 'JetBrains Mono'; font-size: 7.5px;
+  color: var(--dim); letter-spacing: 0.8px;
+  text-transform: uppercase; margin-top: 2px;
+}
+.mp-arr {
+  color: var(--green); font-size: 12px;
+  font-family: 'Outfit', sans-serif; opacity: 0.7;
+}
+
+/* Audience cards (three stakeholders) */
+.audience-card {
+  min-height: 480px;
+  background: linear-gradient(180deg, #0d0d10, #15151a);
+}
+.audience-card.brands-card { border-color: rgba(0,220,130,0.28); }
+.audience-card.customers-card { border-color: rgba(3,171,237,0.28); }
+.audience-card.partners-card { border-color: rgba(255,199,40,0.28); }
+.audience-card.brands-card::before { background: linear-gradient(90deg, transparent, var(--green), transparent); opacity: 0.6; }
+.audience-card.customers-card::before { background: linear-gradient(90deg, transparent, var(--blue), transparent); opacity: 0.6; }
+.audience-card.partners-card::before { background: linear-gradient(90deg, transparent, var(--yellow), transparent); opacity: 0.6; }
+
+.aud-tag {
+  font-family: 'JetBrains Mono'; font-size: 10px; letter-spacing: 2.5px;
+  text-transform: uppercase; margin-bottom: 16px;
+  font-weight: 600; color: var(--green);
+}
+.aud-headline {
+  font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 26px; letter-spacing: 1.5px;
+  line-height: 1.05; margin-bottom: 12px; color: #fff;
+}
+.aud-lede {
+  font-size: 13px; color: var(--dim); line-height: 1.55;
+  margin-bottom: 18px;
+}
+.aud-bullets {
+  list-style: none; display: flex; flex-direction: column; gap: 0;
+  margin-bottom: 12px;
+}
+.aud-bullets li {
+  display: grid; grid-template-columns: 130px 1fr;
+  gap: 12px; align-items: start;
+  padding: 9px 0; border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+.aud-bullets li:first-child { border-top: none; padding-top: 0; }
+.aud-bullets strong {
+  font-family: 'JetBrains Mono'; font-size: 10px;
+  letter-spacing: 1.4px; text-transform: uppercase;
+  font-weight: 600; padding-top: 2px; color: var(--green);
+}
+.customers-card .aud-bullets strong { color: var(--blue); }
+.partners-card .aud-bullets strong { color: var(--yellow); }
+.aud-bullets span { color: var(--dim); line-height: 1.45; }
+.aud-stat {
+  margin-top: auto; padding-top: 12px;
+  text-align: center; border-top: 1px solid var(--border);
+  font-family: 'JetBrains Mono'; font-size: 9px;
+  letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Experience slide — product mockups */
+.experience-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-bottom: 24px;
+}
+.exp-mockup {
+  background: linear-gradient(180deg, #0d0d10, #15151a);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex; flex-direction: column;
+  min-height: 340px;
+  position: relative; overflow: hidden;
+}
+.exp-mockup::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  opacity: 0.4;
+}
+.exp-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 10px; margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.exp-channel {
+  font-family: 'JetBrains Mono'; font-size: 10px; letter-spacing: 2px;
+  color: var(--green); text-transform: uppercase; font-weight: 600;
+}
+.exp-status {
+  font-family: 'JetBrains Mono'; font-size: 9px; letter-spacing: 1.5px;
+  color: var(--faint); text-transform: uppercase;
+}
+.exp-body { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+
+.chat-msg {
+  padding: 8px 11px; border-radius: 10px; font-size: 12px;
+  max-width: 88%; line-height: 1.45;
+}
+.chat-msg.ai {
+  background: rgba(0,220,130,0.12); color: #fff;
+  border: 1px solid rgba(0,220,130,0.25);
+  align-self: flex-start;
+}
+.chat-msg.user {
+  background: rgba(255,255,255,0.05); color: #fff;
+  border: 1px solid var(--border);
+  align-self: flex-end;
+}
+.chat-msg.human {
+  background: rgba(3,171,237,0.12); color: #fff;
+  border: 1px solid rgba(3,171,237,0.3);
+  align-self: flex-start;
+}
+.chat-msg .sender {
+  display: block; font-family: 'JetBrains Mono'; font-size: 8.5px;
+  letter-spacing: 1.5px; color: var(--faint); text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.chat-msg.ai .sender { color: var(--green); }
+.chat-msg.human .sender { color: var(--blue); }
+
+.chat-handoff {
+  text-align: center; padding: 5px 0;
+  font-family: 'JetBrains Mono'; font-size: 8.5px;
+  letter-spacing: 1.5px; color: var(--yellow);
+  text-transform: uppercase;
+  border-top: 1px dashed rgba(255,199,40,0.3);
+  border-bottom: 1px dashed rgba(255,199,40,0.3);
+  margin: 4px 0;
+}
+
+.voice-wave {
+  display: flex; align-items: center; justify-content: center; gap: 2px;
+  height: 36px; padding: 6px 12px;
+  background: rgba(0,220,130,0.06);
+  border-radius: 8px;
+  border: 1px solid rgba(0,220,130,0.18);
+}
+.voice-wave .bar {
+  width: 3px; background: var(--green);
+  border-radius: 2px;
+  animation: wave 1.4s ease-in-out infinite;
+}
+.voice-wave .bar:nth-child(1)  { animation-delay: 0.0s; }
+.voice-wave .bar:nth-child(2)  { animation-delay: 0.1s; }
+.voice-wave .bar:nth-child(3)  { animation-delay: 0.2s; }
+.voice-wave .bar:nth-child(4)  { animation-delay: 0.3s; }
+.voice-wave .bar:nth-child(5)  { animation-delay: 0.15s; }
+.voice-wave .bar:nth-child(6)  { animation-delay: 0.25s; }
+.voice-wave .bar:nth-child(7)  { animation-delay: 0.05s; }
+.voice-wave .bar:nth-child(8)  { animation-delay: 0.35s; }
+.voice-wave .bar:nth-child(9)  { animation-delay: 0.1s; }
+.voice-wave .bar:nth-child(10) { animation-delay: 0.2s; }
+.voice-wave .bar:nth-child(11) { animation-delay: 0.0s; }
+.voice-wave .bar:nth-child(12) { animation-delay: 0.3s; }
+.voice-wave .bar:nth-child(13) { animation-delay: 0.15s; }
+.voice-wave .bar:nth-child(14) { animation-delay: 0.25s; }
+.voice-wave .bar:nth-child(15) { animation-delay: 0.05s; }
+.voice-wave .bar:nth-child(16) { animation-delay: 0.35s; }
+@keyframes wave {
+  0%, 100% { height: 20%; opacity: 0.55; }
+  50% { height: 95%; opacity: 1; }
+}
+
+.async-badge {
+  display: inline-block; padding: 5px 11px; border-radius: 14px;
+  background: rgba(255,199,40,0.12);
+  border: 1px solid rgba(255,199,40,0.3);
+  color: var(--yellow);
+  font-family: 'JetBrains Mono'; font-size: 9px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin: 4px auto; align-self: center;
+}
+
+.exp-timeline { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
+.exp-tl-item {
+  display: grid; grid-template-columns: 80px 1fr;
+  gap: 10px; align-items: start; position: relative;
+}
+.exp-tl-item::before {
+  content: ''; position: absolute; left: 76px; top: 6px;
+  width: 7px; height: 7px; background: var(--green); border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(0,220,130,0.18);
+}
+.exp-tl-item:not(:last-child)::after {
+  content: ''; position: absolute; left: 79px; top: 16px;
+  width: 1px; height: calc(100% + 4px); background: rgba(0,220,130,0.25);
+}
+.exp-tl-item .ts {
+  font-family: 'JetBrains Mono'; font-size: 9px;
+  color: var(--faint); letter-spacing: 1px;
+  text-align: right; padding-right: 12px;
+}
+.exp-tl-item .ev { font-size: 11.5px; color: var(--dim); line-height: 1.4; padding-left: 14px; }
+
+.exp-footer {
+  margin-top: auto; padding-top: 10px;
+  text-align: center;
+  font-family: 'JetBrains Mono'; font-size: 9px;
+  letter-spacing: 2px; text-transform: uppercase;
+  border-top: 1px solid var(--border);
+}
+
+/* MOJO Logo (inline SVG) */
+.mojo-logo {
+  display: inline-block;
+  height: 1em;
+  width: auto;
+  aspect-ratio: 778.5 / 194.7;
+  vertical-align: middle;
+  color: #fff;
+  flex-shrink: 0;
+}
+.brand .mojo-logo { height: 24px; margin-left: 4px; }
+.hero-by-row {
+  display: flex; align-items: center; gap: 18px;
+  margin: -4px 0 32px; flex-wrap: wrap;
+}
+.hero-by-row .by-text {
+  font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 16px; letter-spacing: 3px;
+  color: var(--faint); text-transform: uppercase;
+}
+.hero-by-row .mojo-logo {
+  height: 36px; color: #fff;
+}
+.close-logo-row {
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  margin-top: 32px; padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.close-logo-row .pwd {
+  font-family: 'JetBrains Mono'; font-size: 10px; letter-spacing: 3px;
+  color: var(--faint); text-transform: uppercase;
+}
+.close-logo-row .mojo-logo { height: 32px; color: #fff; }
+
+/* Scrollbar */
+.slide::-webkit-scrollbar { width: 6px; }
+.slide::-webkit-scrollbar-track { background: transparent; }
+.slide::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 3px; }
+.slide::-webkit-scrollbar-thumb:hover { background: rgba(0,220,130,0.3); }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .slide { padding: 70px 40px 90px; }
+  .g3, .g4, .returns-grid { grid-template-columns: 1fr 1fr; }
+  .pivot-flow { grid-template-columns: 1fr; }
+  .pivot-arrow { transform: rotate(90deg); height: 60px; }
+  .hero-mark { font-size: 96px; }
+  .hero-tag { font-size: 28px; }
+  .moat-item { grid-template-columns: 1fr; gap: 8px; }
+  .price-row { grid-template-columns: 1fr; }
+  .big-stat-row { grid-template-columns: 1fr; }
+  .experience-grid { grid-template-columns: 1fr; }
+  .moats-grid { grid-template-columns: 1fr 1fr; }
+  .moat-feature { grid-template-columns: 80px 1fr; }
+  .moat-feature .mf-stat-box { grid-column: 1 / -1; }
+  .bet-flow { grid-template-columns: 1fr; }
+  .bet-arrow { padding: 12px 0; }
+  .bet-arrow-line { width: 2px; height: 60px; background: linear-gradient(180deg, var(--yellow), var(--green)); }
+  .bet-arrow-line::after { right: -7px; top: auto; bottom: -4px; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 12px solid var(--green); border-bottom: none; }
+}
+@media (max-width: 600px) {
+  .g2, .g3, .g4, .returns-grid { grid-template-columns: 1fr; }
+  .slide { padding: 64px 20px 80px; }
+  .hero-stats { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== MOJO LOGO SYMBOL (reusable) ==================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mojo-logo" viewBox="0 0 778.5 194.7">
+    <path fill="currentColor" d="M413.2,124c6.6,0,12-2.2,16.4-6.6c4.4-4.4,6.6-10,6.6-16.8c0-6.8-2.2-12.4-6.6-16.8c-4.4-4.4-9.8-6.6-16.4-6.6c-6.6,0-12,2.2-16.4,6.6c-4.2,4.4-6.4,10-6.4,16.8c0,6.8,2.2,12.4,6.4,16.8C401.2,121.8,406.6,124,413.2,124 M413.2,145.3c-12.5,0-23.2-4.2-31.8-12.9c-8.6-8.6-12.9-19.3-12.9-31.8c0-12.5,4.2-23,12.9-31.7c8.6-8.6,19.3-13,31.8-13c12.5,0,23.2,4.4,31.8,13c8.6,8.6,13,19.1,13,31.7c0,12.5-4.4,23.2-13,31.8C436.4,141.1,425.7,145.3,413.2,145.3"/>
+    <path fill="currentColor" d="M466.6,34.8c0-7.3,6.1-13.5,13.5-13.5c7.3,0,13.4,6.3,13.4,13.5s-6.1,13.4-13.4,13.4C472.7,48.1,466.6,42.1,466.6,34.8 M469.1,58.3H491v86.4c0,24.9-11.9,36.1-36.9,34.5v-21c10.3,0.7,15.1-3.4,15.1-13.5V58.3z"/>
+    <path fill="currentColor" d="M546.7,124c6.6,0,12-2.2,16.4-6.6c4.4-4.4,6.6-10,6.6-16.8c0-6.8-2.2-12.4-6.6-16.8c-4.4-4.4-9.8-6.6-16.4-6.6c-6.6,0-12,2.2-16.4,6.6c-4.2,4.4-6.4,10-6.4,16.8c0,6.8,2.2,12.4,6.4,16.8C534.6,121.8,540,124,546.7,124 M546.7,145.3c-12.5,0-23.2-4.2-31.8-12.9c-8.6-8.6-12.9-19.3-12.9-31.8c0-12.5,4.2-23,12.9-31.7c8.6-8.6,19.3-13,31.8-13c12.5,0,23.2,4.4,31.8,13s13,19.1,13,31.7c0,12.5-4.4,23.2-13,31.8C569.9,141.1,559.2,145.3,546.7,145.3"/>
+    <path fill="#00DC82" d="M625.9,132.5c-8.5-8.6-12.7-19.1-12.7-31.8s4.2-23.2,12.7-31.7c8.5-8.6,19.1-12.9,31.8-12.9c16.8,0,30.8,8.6,37.4,22.2l-12.4,7.1c-4.2-9-13.7-14.9-25.1-14.9c-8.5,0-15.6,2.9-21.3,8.6c-5.6,5.8-8.5,12.9-8.5,21.5c0,8.5,2.9,15.6,8.5,21.3c5.8,5.8,12.9,8.6,21.3,8.6c11.3,0,20.8-5.8,25.6-14.7l12.5,7.3c-7.3,13.4-21.7,22-38.1,22C645.1,145.2,634.4,140.9,625.9,132.5"/>
+    <polygon fill="#00DC82" points="756,58.3 735.5,86 727.2,97.2 732.6,85.6 712.4,58.3 694.9,58.3 725.6,99.5 693.1,143 710.3,143 734.2,111 757.9,143 775.2,143 742.8,99.3 773.3,58.3 "/>
+    <path fill="#00DC82" d="M197.8,11.3c-8.7-4.2-19.1-1.7-24.9,6L116,93.2l-14.8,23.5l15.8-31.8l9.3-58.2c1.5-9.6-4-18.9-13.2-22.2c-9.2-3.3-19.3,0.5-24.2,8.9L5.3,157.7c-5.6,9.6-2.3,22,7.3,27.6c9.6,5.6,22,2.3,27.6-7.3l22.3-38.6l0,0l14.2-25l-14,54c-1.3,9.1,3.6,17.9,12.1,21.5c2.6,1.1,5.2,1.6,7.9,1.6c6.2,0,12.2-2.9,16.1-8.1l43.4-57.9l18.8-29.9l-19,38.3c1.2,7.6,6.8,14.2,14.7,16.4c10.8,2.9,21.8-3.5,24.7-14.3l27-101.3C211,25.3,206.5,15.5,197.8,11.3"/>
+    <path fill="currentColor" d="M325.6,55.9c-11.2,0-19.6,4.1-25.2,12.2c-4.9-8.1-12.7-12.2-23-12.2c-10.7,0-18.5,3.7-23.5,11.3v0l-6.2,11.5l6.1-20.5H232V143h21.8V95.4c0-12.4,6.3-19.1,15.9-19.1c9,0,14.2,5.9,14.2,16.1V143h21.8V95.4c0-12.4,5.8-19.1,15.7-19.1c9,0,14.2,5.9,14.2,16.1V143h21.8V90.8C357.6,69.7,345.1,55.9,325.6,55.9"/>
+  </symbol>
+</svg>
+
+<!-- ==================== HEADER ==================== -->
+<div class="deck-header">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    GO<span class="sub">BY</span>
+    <svg class="mojo-logo" aria-label="MOJO"><use href="#mojo-logo"/></svg>
+  </div>
+  <div class="header-right">
+    <span class="conf-pill">Confidential · Investor Use Only</span>
+    <span>May 2026</span>
+  </div>
+</div>
+
+<!-- ==================== DECK ==================== -->
+<div class="deck" id="deck">
+
+  <!-- ════════ SLIDE 1 — TITLE ════════ -->
+  <section class="slide hero-slide active" data-slide="1">
+    <div class="bg-grid"></div>
+    <div class="slide-inner">
+      <div class="slide-num">01 <span class="sep">/</span> <span class="label">Service-as-a-Software</span></div>
+      <div class="hero-mark">GO</div>
+      <div class="hero-by-row">
+        <span class="by-text">By</span>
+        <svg class="mojo-logo" aria-label="MOJO"><use href="#mojo-logo"/></svg>
+      </div>
+      <div class="hero-tag">The first <span class="accent">AI-native</span> BPO.<br>The <span class="accent-p">last</span> BPO.</div>
+      <p class="hero-sub">
+        <strong style="color:#fff;">Service-as-a-Software.</strong>
+        We sell <strong style="color:#fff;">human-equivalent hours</strong> — the same unit BPOs already sell —
+        delivered by AI plus gig humans at a fraction of the cost. Same procurement. Same SLAs.
+        <strong style="color:var(--green);">Radically different economics.</strong>
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num g">£0.50</div>
+          <div class="lab">Per hour at scale · 80% gross</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num b">5–50×</div>
+          <div class="lab">Cheaper than every alternative</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num y">$110B</div>
+          <div class="lab">Addressable market</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num p">£1M</div>
+          <div class="lab">Bridge · 10% · this raise</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SLIDE 2 — THE PIVOT ════════ -->
+  <section class="slide" data-slide="2">
+    <div class="slide-inner">
+      <div class="slide-num">02 <span class="sep">/</span> <span class="label">The Pivot</span></div>
+      <h2>SAAS IS HARD.<br>SERVICE-AS-A-SOFTWARE IS <span class="accent">INEVITABLE.</span></h2>
+      <p class="lede">
+        Direct SaaS into enterprise contact centres is a slow grind — long cycles, crowded category,
+        committee-led buying. <span class="hl">Service-as-a-Software flips the model:</span>
+        sell <strong>human-equivalent hours</strong>, not software. The same unit BPOs already sell —
+        procurement already knows how to buy it. GO by MOJO is just a <strong>radically cheaper one</strong>,
+        powered by the AI platform we've already built.
+      </p>
+
+      <div class="pivot-flow">
+        <div class="pivot-side before">
+          <span class="pill p" style="align-self: flex-start; margin-bottom: 12px;">Direct SaaS · The grind</span>
+          <div class="pivot-headline before">Selling Software</div>
+          <ul class="pivot-list before">
+            <li>9–12 month enterprise cycles</li>
+            <li>Committee-led, multi-stakeholder buying</li>
+            <li>Crowded with CCaaS + AI point tools</li>
+            <li>Custom integration per client</li>
+            <li>Capital-intensive, linear growth</li>
+          </ul>
+        </div>
+        <div class="pivot-arrow">→</div>
+        <div class="pivot-side after">
+          <span class="pill g" style="align-self: flex-start; margin-bottom: 12px;">Service-as-a-Software · The unlock</span>
+          <div class="pivot-headline after">Selling Hours</div>
+          <ul class="pivot-list">
+            <li>4–8 week BPO procurement cycle</li>
+            <li>Sell human-equivalent hours</li>
+            <li>Procurement: "Standard BPO swap"</li>
+            <li>Plug-and-play managed service</li>
+            <li>Viral, asset-light, compounding</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 24px;">
+        <strong>Why now.</strong> The CCaaS giants can't deploy humans. The BPO giants can't deploy AI.
+        Brands can't do either. <strong>GO sits in the gap</strong> — built on MOJO-CX, our already-operational
+        agentic AI platform. <strong style="color:var(--green);">Tech moat already paid for. We're funding the sales motion.</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SLIDE 3 — THE OPPORTUNITY ════════ -->
+  <section class="slide" data-slide="3">
+    <div class="slide-inner">
+      <div class="slide-num">03 <span class="sep">/</span> <span class="label">The Opportunity</span></div>
+      <h2>A <span class="accent">$110 BILLION</span> MARKET.<br>PRICED PER SEAT. SCALED WITH HUMANS.</h2>
+      <p class="lede">
+        The global contact-centre BPO market is <strong>$110B and growing 8% YoY</strong> — still priced
+        on labour arbitrage at $12–25/hour. Every dollar of it is <span class="hl">structurally
+        vulnerable to AI deflection.</span> Whoever packages AI as a managed service first wins the category.
+      </p>
+
+      <div class="tam-viz">
+        <div class="tam-bar" style="background: linear-gradient(180deg, var(--green), rgba(0,220,130,0.3)); height: 100%;">
+          <div class="tam-num">$110B</div>
+          <div class="tam-lab">Global BPO · TAM</div>
+        </div>
+        <div class="tam-bar" style="background: linear-gradient(180deg, var(--blue), rgba(3,171,237,0.3)); height: 70%;">
+          <div class="tam-num">$76B</div>
+          <div class="tam-lab">CC Outsourcing · SAM</div>
+        </div>
+        <div class="tam-bar" style="background: linear-gradient(180deg, var(--yellow), rgba(255,199,40,0.3)); height: 35%;">
+          <div class="tam-num">$38B</div>
+          <div class="tam-lab">AI-Replaceable · SOM</div>
+        </div>
+        <div class="tam-bar" style="background: linear-gradient(180deg, var(--pink), rgba(255,0,102,0.3)); height: 4%;">
+          <div class="tam-num">$15M</div>
+          <div class="tam-lab">Y5 Plan · 0.014% TAM</div>
+        </div>
+      </div>
+
+      <div class="grid g3" style="margin-top: 32px;">
+        <div class="card t-g">
+          <h3 class="kicker">Market Force #1</h3>
+          <h3>Labour Arbitrage Is Dead</h3>
+          <p class="body-text">Philippine and Indian wages have risen 6–9% annually for a decade. The BPO margin model is broken — and nobody has a replacement.</p>
+        </div>
+        <div class="card t-b">
+          <h3 class="kicker">Market Force #2</h3>
+          <h3>AI Cost Curve Collapsing</h3>
+          <p class="body-text">Token costs down 99% in 24 months. Voice AI is now 18p/hour all-in. The economic threshold for full replacement has been crossed.</p>
+        </div>
+        <div class="card t-y">
+          <h3 class="kicker">Market Force #3</h3>
+          <h3>Hours Are the Unit. AI Is the Mechanism.</h3>
+          <p class="body-text">CCaaS sells software per seat. AI startups sell "outcomes" — and lose on disputes. <em>BPOs sell hours.</em> GO is the first to sell <strong>human-equivalent hours at AI prices</strong> — same procurement motion, fraction of the cost.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>£146M strategic exit at 5,000 blended seats — 0.014% market penetration.</strong>
+        The entire $110B market is waiting for someone to package AI as a service —
+        and sell it in the unit BPOs already sell: <strong>human-equivalent hours.</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SLIDE 4 — THE PROBLEM ════════ -->
+  <section class="slide" data-slide="4">
+    <div class="slide-inner">
+      <div class="slide-num">04 <span class="sep">/</span> <span class="label">The Problem</span></div>
+      <h2>TRADITIONAL BPO IS <span class="accent-p">DEAD.</span></h2>
+      <p class="lede">
+        They just haven't filed the paperwork yet. Every incumbent in the contact-centre stack is
+        <span class="hl">structurally blocked</span> from shipping what GO ships. Their P&Ls, their org charts,
+        their cap tables — all in conflict with going AI-first.
+      </p>
+
+      <div class="grid g3" style="margin-top: 12px;">
+        <div class="card t-p">
+          <span class="pill p" style="margin-bottom: 12px;">Incumbent · BPO</span>
+          <h3 style="font-size: 22px; margin-bottom: 12px; font-family: 'Outfit', sans-serif; font-weight: 900; letter-spacing: -0.01em;">TELEPERFORMANCE<br>CONCENTRIX · FOUNDEVER</h3>
+          <p class="body-text" style="margin-bottom: 14px;">
+            <strong style="color:#fff;">Can't deploy AI.</strong> Their entire business model is 400,000 humans on £12–25/hr seats.
+            AI deflection cannibalises 70% of revenue.
+          </p>
+          <p class="body-text" style="color: var(--pink); font-style: italic;">
+            "We can't shrink our way to growth." — every BPO CEO
+          </p>
+        </div>
+        <div class="card t-y">
+          <span class="pill y" style="margin-bottom: 12px;">Incumbent · CCaaS</span>
+          <h3 style="font-size: 22px; margin-bottom: 12px; font-family: 'Outfit', sans-serif; font-weight: 900; letter-spacing: -0.01em;">GENESYS · FIVE9<br>NICE · TALKDESK</h3>
+          <p class="body-text" style="margin-bottom: 14px;">
+            <strong style="color:#fff;">Can't deploy humans.</strong> Pure-SaaS platform vendors.
+            Hire a workforce of 5,000 agents? Their investors would revolt.
+          </p>
+          <p class="body-text" style="color: var(--yellow); font-style: italic;">
+            AgentForce charges £4/hr · 8× more than GO and humans-not-included.
+          </p>
+        </div>
+        <div class="card t-pu">
+          <span class="pill pu" style="margin-bottom: 12px;">Incumbent · Brand</span>
+          <h3 style="font-size: 22px; margin-bottom: 12px; font-family: 'Outfit', sans-serif; font-weight: 900; letter-spacing: -0.01em;">IN-HOUSE<br>CONTACT CENTRES</h3>
+          <p class="body-text" style="margin-bottom: 14px;">
+            <strong style="color:#fff;">Can't do either at scale.</strong> Two-year procurement cycles for AI.
+            No appetite to run global labour ops. They want a managed solution.
+          </p>
+          <p class="body-text" style="color: var(--purple); font-style: italic;">
+            "We're not a tech company. Just take this off our plate."
+          </p>
+        </div>
+      </div>
+
+      <!-- THE MARKET HAS ALREADY PRICED IT IN — share price decline -->
+      <h3 class="kicker" style="margin-top: 32px; color: var(--pink);">The market has already started pricing it in</h3>
+      <div class="grid g2" style="gap: 18px; margin-top: 8px;">
+
+        <!-- Teleperformance -->
+        <div class="card" style="padding: 22px; border: 1px solid rgba(255,0,102,0.35); background: linear-gradient(135deg, rgba(255,0,102,0.06), transparent);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; gap: 16px;">
+            <div>
+              <div style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--pink); margin-bottom: 6px;">TELEPERFORMANCE · EPA:TEP</div>
+              <h3 style="font-family:'Outfit', sans-serif; font-weight:900; font-size: 20px; color: #fff; letter-spacing: -0.02em;">World's largest BPO</h3>
+            </div>
+            <div style="text-align: right; flex-shrink: 0;">
+              <div style="font-family:'Outfit', sans-serif; font-weight:900; font-size: 52px; color: var(--pink); line-height: 1;">−81%</div>
+              <div style="font-family:'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; color: var(--faint);">PEAK → MAY 2026</div>
+            </div>
+          </div>
+          <svg viewBox="0 0 600 140" preserveAspectRatio="none" style="width: 100%; height: 110px; display: block;">
+            <defs>
+              <linearGradient id="tepFill" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#ff0066" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#ff0066" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <!-- gridlines -->
+            <line x1="0" y1="0" x2="600" y2="0" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="70" x2="600" y2="70" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="139" x2="600" y2="139" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <!-- filled area -->
+            <path d="M 0 5 L 50 9 L 110 38 L 170 56 L 230 72 L 290 86 L 340 92 L 365 100 L 380 117 L 430 110 L 480 113 L 540 116 L 600 113 L 600 140 L 0 140 Z" fill="url(#tepFill)"/>
+            <!-- price line -->
+            <path d="M 0 5 L 50 9 L 110 38 L 170 56 L 230 72 L 290 86 L 340 92 L 365 100 L 380 117 L 430 110 L 480 113 L 540 116 L 600 113" fill="none" stroke="#ff0066" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <!-- peak marker -->
+            <circle cx="0" cy="5" r="5" fill="#ff0066" stroke="#0a0a0a" stroke-width="2"/>
+            <!-- Klarna crash marker -->
+            <circle cx="380" cy="117" r="4" fill="#ffc728" stroke="#0a0a0a" stroke-width="2"/>
+            <!-- current marker -->
+            <circle cx="600" cy="113" r="5" fill="#ff0066" stroke="#0a0a0a" stroke-width="2"/>
+          </svg>
+          <div style="display: flex; justify-content: space-between; margin-top: 10px; font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1px; color: var(--faint);">
+            <span><strong style="color:#fff;">€402</strong> · JAN 2022</span>
+            <span style="color: var(--yellow);"><strong style="color:var(--yellow);">−29%</strong> · KLARNA · FEB 24</span>
+            <span style="color: var(--pink);"><strong style="color:var(--pink);">€74.64</strong> · MAY 2026</span>
+          </div>
+        </div>
+
+        <!-- NICE -->
+        <div class="card" style="padding: 22px; border: 1px solid rgba(255,0,102,0.35); background: linear-gradient(135deg, rgba(255,0,102,0.06), transparent);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; gap: 16px;">
+            <div>
+              <div style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--pink); margin-bottom: 6px;">NICE LTD · NASDAQ:NICE</div>
+              <h3 style="font-family:'Outfit', sans-serif; font-weight:900; font-size: 20px; color: #fff; letter-spacing: -0.02em;">Leading CCaaS platform</h3>
+            </div>
+            <div style="text-align: right; flex-shrink: 0;">
+              <div style="font-family:'Outfit', sans-serif; font-weight:900; font-size: 52px; color: var(--pink); line-height: 1;">−70%</div>
+              <div style="font-family:'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; color: var(--faint);">PEAK → MAY 2026</div>
+            </div>
+          </div>
+          <svg viewBox="0 0 600 140" preserveAspectRatio="none" style="width: 100%; height: 110px; display: block;">
+            <defs>
+              <linearGradient id="niceFill" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#ff0066" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#ff0066" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="0" x2="600" y2="0" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="70" x2="600" y2="70" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <line x1="0" y1="139" x2="600" y2="139" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <path d="M 0 4 L 55 32 L 115 46 L 175 42 L 235 56 L 295 65 L 355 45 L 415 65 L 475 69 L 535 80 L 600 102 L 600 140 L 0 140 Z" fill="url(#niceFill)"/>
+            <path d="M 0 4 L 55 32 L 115 46 L 175 42 L 235 56 L 295 65 L 355 45 L 415 65 L 475 69 L 535 80 L 600 102" fill="none" stroke="#ff0066" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="0" cy="4" r="5" fill="#ff0066" stroke="#0a0a0a" stroke-width="2"/>
+            <circle cx="600" cy="102" r="5" fill="#ff0066" stroke="#0a0a0a" stroke-width="2"/>
+          </svg>
+          <div style="display: flex; justify-content: space-between; margin-top: 10px; font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1px; color: var(--faint);">
+            <span><strong style="color:#fff;">$315</strong> · NOV 2021</span>
+            <span>Citi PT cut to $100 · May 26</span>
+            <span style="color: var(--pink);"><strong style="color:var(--pink);">$94.75</strong> · MAY 2026</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="callout y" style="margin-top: 24px;">
+        <strong>The structural gap.</strong> The market needs an AI-first BPO. None of the incumbents
+        can become one without destroying their existing P&L.
+        <strong>~$35B in market cap erased between these two alone</strong> — and that's before AI deflection actually shows up in their P&Ls.
+        GO is the only entrant that's purpose-built and unencumbered.
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SLIDE 5 — THE PRODUCT ════════ -->
+  <section class="slide" data-slide="5">
+    <div class="slide-inner">
+      <div class="slide-num">05 <span class="sep">/</span> <span class="label">The Model</span></div>
+      <h2>UBER FOR <span class="accent">CONTACT CENTRES.</span></h2>
+      <p class="lede">
+        <strong style="color:#fff;">Gig humans are the drivers.</strong> Flexible, on-demand, paid per task.
+        <strong style="color:var(--green);">AI is the self-driving fleet.</strong> Autonomous, cheap, scaling faster than the cars ever did.
+        GO operates the dispatch layer between the two.
+        Customers buy <strong style="color:#fff;">human-equivalent hours</strong> — the same unit they buy from Teleperformance —
+        we deliver them across the hybrid fleet at <span class="hl">a fraction of the cost.</span>
+      </p>
+
+      <!-- The Analogy · 3 cards -->
+      <div class="grid g3" style="margin-bottom: 24px; gap: 14px;">
+        <div class="card t-y" style="padding: 18px;">
+          <div style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--yellow); margin-bottom: 8px;">TRADITIONAL UBER</div>
+          <h3 style="font-family:'Outfit', sans-serif; font-weight:900; font-size: 22px; letter-spacing: -0.02em; color: #fff; margin-bottom: 6px;">Gig drivers.</h3>
+          <p class="body-text" style="font-size: 12px;">On-demand humans, paid per trip. No fleet ownership. Flexible supply, surge pricing.</p>
+          <div style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; color: var(--faint); margin-top: 10px;">→ OUR GIG HUMAN TIER</div>
+        </div>
+        <div class="card t-g" style="padding: 18px;">
+          <div style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--green); margin-bottom: 8px;">SELF-DRIVING UBER</div>
+          <h3 style="font-family:'Outfit', sans-serif; font-weight:900; font-size: 22px; letter-spacing: -0.02em; color: #fff; margin-bottom: 6px;">Autonomous fleet.</h3>
+          <p class="body-text" style="font-size: 12px;">Robotaxis. No driver cost. Scales faster than humans can be hired. Cost curve collapses every quarter.</p>
+          <div style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; color: var(--faint); margin-top: 10px;">→ OUR AI TIER</div>
+        </div>
+        <div class="card t-b" style="padding: 18px; border-color: rgba(3,171,237,0.45);">
+          <div style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--blue); margin-bottom: 8px;">GO BY MOJO</div>
+          <h3 style="font-family:'Outfit', sans-serif; font-weight:900; font-size: 22px; letter-spacing: -0.02em; color: #fff; margin-bottom: 6px;">The dispatch layer.</h3>
+          <p class="body-text" style="font-size: 12px;">Routes every contact to the cheapest qualified resolver — AI by default, gig human for the edges. One blended hourly rate.</p>
+          <div style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; color: var(--blue); margin-top: 10px;">→ THE PRODUCT</div>
+        </div>
+      </div>
+
+      <!-- TWO-ROW PRICING · Y1 vs Y2+ -->
+      <h3 class="kicker">Platform unit economics · applied to AI &amp; Human-assisted hours</h3>
+      <div class="grid g2" style="margin-bottom: 20px;">
+        <div class="card t-y" style="padding: 22px;">
+          <span class="pill y" style="margin-bottom: 12px;">Year 1 · Launch pricing</span>
+          <div style="display: flex; align-items: baseline; gap: 18px; margin-bottom: 8px;">
+            <span style="font-family:'Outfit', sans-serif; font-weight: 900; font-size: 56px; color: var(--yellow); line-height: 1;">£0.75</span>
+            <span style="font-family:'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: var(--faint);">PER HOUR · SELL PRICE</span>
+          </div>
+          <p class="body-text" style="font-size: 13px;">
+            Cost <strong>£0.45/hr</strong> · margin <strong>£0.30/hr</strong> · <strong style="color:var(--yellow);">40% gross margin</strong>.
+            Already 5×–30× cheaper than competitors. Higher cost base while AI inference is still elevated and volume is sub-scale.
+          </p>
+        </div>
+        <div class="card t-g" style="padding: 22px; border-color: rgba(0,220,130,0.45);">
+          <span class="pill g" style="margin-bottom: 12px;">Year 2+ · At-scale pricing</span>
+          <div style="display: flex; align-items: baseline; gap: 18px; margin-bottom: 8px;">
+            <span style="font-family:'Outfit', sans-serif; font-weight: 900; font-size: 56px; color: var(--green); line-height: 1;">£0.50</span>
+            <span style="font-family:'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 2px; color: var(--faint);">PER HOUR · SELL PRICE</span>
+          </div>
+          <p class="body-text" style="font-size: 13px;">
+            Cost <strong>£0.10/hr</strong> · margin <strong>£0.40/hr</strong> · <strong style="color:var(--green);">80% gross margin</strong>.
+            Price drops · margin expands · AI inference cost collapses faster than the price cut. The category-defining flex.
+          </p>
+        </div>
+      </div>
+
+      <table style="margin-bottom: 28px;">
+        <thead>
+          <tr><th style="width:24%;">Step</th><th>What happens</th><th style="text-align:right;width:18%;">GO margin</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bold">1 · Contact arrives</td>
+            <td>Voice or chat routed to GO's multi-model AI orchestration engine</td>
+            <td style="text-align:right;">—</td>
+          </tr>
+          <tr>
+            <td class="bold g-text">2 · AI resolves (≈50% Y1 → 65%+ Y2)</td>
+            <td>Multi-model orchestration picks best model per contact. Same sell price captured per AI-served hour.</td>
+            <td style="text-align:right;" class="g-text bold">40% → 80%</td>
+          </tr>
+          <tr>
+            <td class="bold b-text">3 · Human-assisted overflow</td>
+            <td>AI-augmented gig agent handles complex work. Client billed <strong style="color:#fff;">labour cost + platform price</strong>. <strong>Margin doesn't depend on where the human sits.</strong></td>
+            <td style="text-align:right;" class="b-text bold">40% → 80%</td>
+          </tr>
+          <tr class="hl-row">
+            <td class="bold">4 · AI gets smarter</td>
+            <td>Every human interaction labelled and fed back. Deflection climbs over time. <strong>AI mix expands · cost collapses · gross margin compounds.</strong></td>
+            <td style="text-align:right;" class="bold">— compounds —</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- STRESS TEST · Labour cost scenarios -->
+      <h3 class="kicker">Human labour stress test · same platform margin in all three</h3>
+      <div class="grid g3" style="margin-bottom: 20px;">
+        <div class="card t-g">
+          <span class="pill g" style="margin-bottom: 10px;">TIER 1 · GIG / MICRO-TASK</span>
+          <h3 style="font-family:'Outfit', sans-serif; font-weight:900; font-size: 26px; letter-spacing: -0.02em; margin-bottom: 8px;">£1.85 / hr effective</h3>
+          <p class="body-text" style="font-size: 13px; margin-bottom: 10px;">
+            Global per-resolution gig pool · AI-augmented · pay-per-task · no idle cost · no shift premiums.
+          </p>
+          <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px;">
+            <span class="g-text">Client price · <strong>£2.60 Y1 → £2.35 Y2+</strong></span>
+            <span class="g-text bold">platform on top</span>
+          </div>
+        </div>
+        <div class="card t-b" style="border-color: rgba(3,171,237,0.45);">
+          <span class="pill b" style="margin-bottom: 10px;">TIER 2 · PLAN CASE</span>
+          <h3 style="font-family:'Outfit', sans-serif; font-weight:900; font-size: 26px; letter-spacing: -0.02em; margin-bottom: 8px;">£5.00 / hr employed</h3>
+          <p class="body-text" style="font-size: 13px; margin-bottom: 10px;">
+            Philippines · India · Egypt · fully-loaded EOR with supervision, infrastructure, taxes.
+          </p>
+          <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px;">
+            <span class="b-text">Client price · <strong>£5.75 Y1 → £5.50 Y2+</strong></span>
+            <span class="b-text bold">platform on top</span>
+          </div>
+        </div>
+        <div class="card t-y">
+          <span class="pill y" style="margin-bottom: 10px;">TIER 3 · CONSERVATIVE</span>
+          <h3 style="font-family:'Outfit', sans-serif; font-weight:900; font-size: 26px; letter-spacing: -0.02em; margin-bottom: 8px;">£7.00 / hr nearshore</h3>
+          <p class="body-text" style="font-size: 13px; margin-bottom: 10px;">
+            South Africa · Tunisia · Eastern Europe · enterprise-vetted, multi-skill cohorts.
+          </p>
+          <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px;">
+            <span class="y-text">Client price · <strong>£7.75 Y1 → £7.50 Y2+</strong></span>
+            <span class="y-text bold">platform on top</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Labour-cost neutral.</strong> Tier 1 (gig) is upside. Tier 2 (£5) is the plan. Tier 3 (£7) is the conservative case.
+        In all three, <strong>our platform margin holds.</strong> Wages rise? We pass it through. FX shifts? Hedged.
+        <strong style="color:var(--green);">GO isn't a labour-arbitrage business — it's a margin layer on top of any labour pool.</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SLIDE 6 — THE EXPERIENCE ════════ -->
+  <section class="slide" data-slide="6">
+    <div class="slide-inner">
+      <div class="slide-num">06 <span class="sep">/</span> <span class="label">The Experience</span></div>
+      <h2>EVERY STAKEHOLDER <span class="accent">WINS.</span></h2>
+      <p class="lede">
+        Most platforms compromise — a slick brand experience that frustrates customers,
+        or a customer-first product that crushes BPO margins.
+        <strong>GO is the first model where brands, customers, and partner BPOs all win simultaneously</strong> —
+        <span class="hl">and every interaction makes the next one better for all three.</span>
+      </p>
+
+      <!-- 3 audience panels -->
+      <div class="experience-grid">
+
+        <!-- BRANDS -->
+        <div class="exp-mockup audience-card brands-card">
+          <div class="aud-tag" style="color: var(--green);">● FOR BRANDS</div>
+          <h3 class="aud-headline">YOUR OPERATIONS,<br>ON AUTOPILOT.</h3>
+          <p class="aud-lede">
+            Surfaces what's broken, automates what it can, staffs the rest.
+            <strong style="color:#fff;">An ops team that compounds.</strong>
+          </p>
+
+          <!-- BRANDS · Ops console mockup -->
+          <div class="aud-mockup">
+            <div class="aud-mockup-head">
+              <span><span class="pulse"></span>GO · OPS CONSOLE</span>
+              <span>LIVE · 14:32</span>
+            </div>
+            <div class="mp-row">
+              <span class="mp-lab">Top driver</span>
+              <span class="mp-val">"Order Status" · 67% deflectable</span>
+            </div>
+            <div class="mp-bar"><div class="mp-bar-fill" style="width: 67%; background: var(--green);"></div></div>
+            <div class="mp-journey">
+              <div class="mp-step"><div class="mp-step-num">01</div><div class="mp-step-lab">Discover</div></div>
+              <div class="mp-arr">→</div>
+              <div class="mp-step"><div class="mp-step-num">02</div><div class="mp-step-lab">Deflect</div></div>
+              <div class="mp-arr">→</div>
+              <div class="mp-step"><div class="mp-step-num">03</div><div class="mp-step-lab">Deliver</div></div>
+              <div class="mp-arr">↻</div>
+              <div class="mp-step"><div class="mp-step-num">04</div><div class="mp-step-lab">Compound</div></div>
+            </div>
+            <div class="mp-grid">
+              <div class="mp-mini">
+                <span class="mp-mini-lab">DEFLECTION</span>
+                <span class="mp-mini-val">65%</span>
+                <span class="mp-mini-trend">▲ from 58% in 30d</span>
+              </div>
+              <div class="mp-mini">
+                <span class="mp-mini-lab">£/CONTACT</span>
+                <span class="mp-mini-val">£0.91</span>
+                <span class="mp-mini-trend">▼ 89% vs legacy</span>
+              </div>
+            </div>
+          </div>
+
+          <ul class="aud-bullets">
+            <li><strong>DISCOVER</strong><span>Live analysis of every contact · top cost &amp; churn drivers surfaced automatically</span></li>
+            <li><strong>DEFLECT</strong><span>AI resolves ~50% from day one · climbing to 65%+ within 12 months as the model learns your data</span></li>
+            <li><strong>DELIVER</strong><span>GO-assisted humans handle the complex remainder · £1.85–£7/hr depending on tier</span></li>
+            <li><strong>COMPOUND</strong><span>Every interaction trains the next deflection · flywheel runs itself</span></li>
+          </ul>
+          <div class="aud-stat" style="color: var(--green);">FALLING COST PER CONTACT · IMPROVEMENT CURVE BAKED IN</div>
+        </div>
+
+        <!-- CUSTOMERS -->
+        <div class="exp-mockup audience-card customers-card">
+          <div class="aud-tag" style="color: var(--blue);">● FOR CUSTOMERS</div>
+          <h3 class="aud-headline">AI WHEN IT'S FAST.<br>HUMAN WHEN IT MATTERS.</h3>
+          <p class="aud-lede">
+            Chat or speak — any channel, any time zone.
+            <strong style="color:#fff;">Your history travels with you</strong> and resumes at your leisure.
+          </p>
+
+          <!-- CUSTOMERS · Live conversation mockup -->
+          <div class="aud-mockup">
+            <div class="aud-mockup-head">
+              <span><span class="pulse"></span>SARAH · 1 THREAD</span>
+              <span>4 CHANNELS</span>
+            </div>
+            <div class="mp-bubble ai"><span class="who">GO AI · Web</span>Hi Sarah. Order #4521 shipped yesterday.</div>
+            <div class="mp-bubble user"><span class="who">SARAH · VOICE</span><span class="mp-voice-mini"><span class="vb" style="height:30%;"></span><span class="vb" style="height:80%;"></span><span class="vb" style="height:55%;"></span><span class="vb" style="height:90%;"></span><span class="vb" style="height:40%;"></span></span>0:08 voice msg</div>
+            <div class="mp-async">⟳ 14H ASYNC GAP — RESUMED AUTOMATICALLY</div>
+            <div class="mp-bubble ai"><span class="who">GO AI · SIP</span>Marisol re-routed your delivery. Tracking now.</div>
+          </div>
+
+          <ul class="aud-bullets">
+            <li><strong>INSTANT AI</strong><span>Multi-model · sub-second · every channel · every time zone</span></li>
+            <li><strong>HUMAN AT HAND</strong><span>Seamless handoff with full context · never explain twice</span></li>
+            <li><strong>ASYNC BY DEFAULT</strong><span>Drop off mid-call · pick up days later · zero queue</span></li>
+            <li><strong>MEMORY TRAVELS</strong><span>Web, voice, SMS, app · one record · your record</span></li>
+          </ul>
+          <div class="aud-stat" style="color: var(--blue);">ZERO HOLD MUSIC · INFINITE MEMORY → SEE NEXT SLIDE</div>
+        </div>
+
+        <!-- PARTNER BPOs -->
+        <div class="exp-mockup audience-card partners-card">
+          <div class="aud-tag" style="color: var(--yellow);">● FOR PARTNER BPOs</div>
+          <h3 class="aud-headline">AI-FIRST WITHOUT<br>BECOMING A TECH CO.</h3>
+          <p class="aud-lede">
+            Plug agents into GO's orchestration layer · enterprise AI overnight.
+            <strong style="color:#fff;">Structural defence against SaaS-only competitors.</strong>
+          </p>
+
+          <!-- PARTNER BPOs · Agent console mockup -->
+          <div class="aud-mockup">
+            <div class="aud-mockup-head">
+              <span><span class="pulse"></span>MARISOL · MANILA</span>
+              <span>ONLINE · 142 LIVE</span>
+            </div>
+            <div class="mp-ai-suggest">
+              <span class="mp-ai-tag">AI COPILOT · LIVE</span>
+              Suggested next step: offer refund policy A + £10 credit
+            </div>
+            <div class="mp-row">
+              <span class="mp-lab">Active call</span>
+              <span class="mp-val">03:24 · Sarah W. · order escalation</span>
+            </div>
+            <div class="mp-grid">
+              <div class="mp-mini">
+                <span class="mp-mini-lab">REV / SEAT</span>
+                <span class="mp-mini-val">£2,640</span>
+                <span class="mp-mini-trend">▲ 38% vs Q1</span>
+              </div>
+              <div class="mp-mini">
+                <span class="mp-mini-lab">RAMP TIME</span>
+                <span class="mp-mini-val">12d</span>
+                <span class="mp-mini-trend">vs 90d INDUSTRY</span>
+              </div>
+            </div>
+          </div>
+
+          <ul class="aud-bullets">
+            <li><strong>DAYS, NOT QUARTERS</strong><span>Rapid onboarding via GO's deployment toolkit · weeks to first revenue</span></li>
+            <li><strong>AI TRAINS YOUR AGENTS</strong><span>Real-time copilot lifts low-cost agents (£1.85–£7/hr) to UK-quality service</span></li>
+            <li><strong>SPEED TO REVENUE</strong><span>New client contracts deployed in weeks · not quarters</span></li>
+            <li><strong>SaaS-PROOF MOAT</strong><span>Hour-based managed service makes pure-SaaS competitors irrelevant overnight</span></li>
+          </ul>
+          <div class="aud-stat" style="color: var(--yellow);">BPOs WHO PARTNER · OUTRUN BPOs WHO DON'T</div>
+        </div>
+
+      </div>
+
+      <div class="callout">
+        <strong>Three winners. One product. No trade-off.</strong>
+        Brands get falling cost per contact. Customers get instant resolution and persistent memory.
+        Partner BPOs get an AI moat they couldn't build alone.
+        <strong style="color: var(--green);">Every interaction</strong> compounds the value for all three.
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SLIDE 7 — WHAT THE CUSTOMER FEELS ════════ -->
+  <section class="slide" data-slide="7">
+    <div class="slide-inner">
+      <div class="slide-num">07 <span class="sep">/</span> <span class="label">The Customer USP</span></div>
+      <h2>WHAT THE CUSTOMER <span class="accent-b">FEELS.</span></h2>
+      <p class="lede">
+        No queues. No re-explaining. No "please hold."
+        <strong style="color:#fff;">AI when it's fast. Human when it matters.</strong>
+        <span class="hl">Both with full memory.</span> Drop off mid-call. Resume days later on a different channel.
+        Pick up exactly where you left off. This is the experience nobody else can ship.
+      </p>
+
+      <!-- Journey timeline -->
+      <div style="background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 24px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="pulse"></span>
+            <span style="font-family:'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px; color: var(--blue);">SARAH · 1 THREAD · 4 CHANNELS · 3 DAYS</span>
+          </div>
+          <span style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; color: var(--faint);">SAME CONVERSATION · SAME CONTEXT</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: stretch;">
+          <!-- Step 1 -->
+          <div style="background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; border-top: 3px solid var(--green);">
+            <div style="font-family:'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; color: var(--green); margin-bottom: 6px;">MON 09:14 · WEB</div>
+            <div style="font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 6px;">AI · Chat</div>
+            <div style="font-size: 11px; color: var(--dim); line-height: 1.4;">"Order #4521 shipped. Tracking sent."</div>
+          </div>
+          <!-- Arrow -->
+          <div style="display: flex; align-items: center; justify-content: center; color: var(--faint); font-size: 22px;">→</div>
+          <!-- Step 2 -->
+          <div style="background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; border-top: 3px solid var(--blue);">
+            <div style="font-family:'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; color: var(--blue); margin-bottom: 6px;">MON 09:18 · VOICE</div>
+            <div style="font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 6px;">Voice msg</div>
+            <div style="font-size: 11px; color: var(--dim); line-height: 1.4;">"Need to change delivery address."</div>
+          </div>
+          <!-- Arrow with gap -->
+          <div style="display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px;">
+            <span style="font-family:'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1px; color: var(--orange);">⟳ 14H</span>
+            <span style="color: var(--faint); font-size: 22px;">→</span>
+          </div>
+          <!-- Step 3 -->
+          <div style="background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; border-top: 3px solid var(--pink);">
+            <div style="font-family:'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; color: var(--pink); margin-bottom: 6px;">TUE 08:02 · SIP</div>
+            <div style="font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 6px;">Human + AI</div>
+            <div style="font-size: 11px; color: var(--dim); line-height: 1.4;">"Re-routed. New ETA Wed 14:30."</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; color: var(--faint);">Sarah never repeated herself. Never waited. Never held.</span>
+          <span style="font-family:'Outfit', sans-serif; font-weight: 900; font-size: 18px; color: var(--green);">RESOLVED · 0 HANDOFFS FELT</span>
+        </div>
+      </div>
+
+      <!-- Four benefit cards -->
+      <div class="grid g4" style="margin-bottom: 20px;">
+        <div class="card t-b" style="padding: 20px;">
+          <div style="font-family:'Outfit', sans-serif; font-weight: 900; font-size: 36px; color: var(--blue); line-height: 1; margin-bottom: 8px;">SUB&#8209;SECOND</div>
+          <div style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; color: var(--faint); margin-bottom: 10px;">INSTANT · ANY CHANNEL</div>
+          <p class="body-text" style="font-size: 12px;">Multi-model AI. Web, voice, SIP, SMS, app. No "please wait while we connect you."</p>
+        </div>
+        <div class="card t-g" style="padding: 20px;">
+          <div style="font-family:'Outfit', sans-serif; font-weight: 900; font-size: 36px; color: var(--green); line-height: 1; margin-bottom: 8px;">ZERO REPEAT</div>
+          <div style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; color: var(--faint); margin-bottom: 10px;">FULL CONTEXT · ALWAYS</div>
+          <p class="body-text" style="font-size: 12px;">AI hands off to human with the full thread. Human escalates to specialist with the full thread. Never explain twice.</p>
+        </div>
+        <div class="card t-p" style="padding: 20px;">
+          <div style="font-family:'Outfit', sans-serif; font-weight: 900; font-size: 36px; color: var(--pink); line-height: 1; margin-bottom: 8px;">ASYNC</div>
+          <div style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; color: var(--faint); margin-bottom: 10px;">VOICE TOO · NOT JUST CHAT</div>
+          <p class="body-text" style="font-size: 12px;">Hang up mid-call. Resume tomorrow on web. Continue the same conversation. Voice has finally caught up with messaging.</p>
+        </div>
+        <div class="card t-y" style="padding: 20px;">
+          <div style="font-family:'Outfit', sans-serif; font-weight: 900; font-size: 36px; color: var(--yellow); line-height: 1; margin-bottom: 8px;">PERSISTENT</div>
+          <div style="font-family:'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; color: var(--faint); margin-bottom: 10px;">YOUR RECORD · TRAVELS</div>
+          <p class="body-text" style="font-size: 12px;">Every interaction stored, searchable, yours. Web, voice, SMS, app — one timeline. Cross-brand portability on the roadmap.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>This is the moat customers feel.</strong> CCaaS sells software. BPOs sell labour. Nobody else can ship
+        <strong style="color:var(--green);">persistent, async, multi-channel, AI-first, human-on-tap support</strong>
+        because nobody else owns both the AI orchestration <em>and</em> the human supply pool.
+        <span class="hl">Once a customer experiences it, every other support model feels broken.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SLIDE 8 — TECH ADVANTAGE ════════ -->
+  <section class="slide" data-slide="8">
+    <div class="slide-inner">
+      <div class="slide-num">08 <span class="sep">/</span> <span class="label">Tech Advantage</span></div>
+      <h2>THE TECH IS <span class="accent">ALREADY BUILT.</span></h2>
+      <p class="lede">
+        We're not pitching an idea. GO is built on <strong>MOJO-CX© — operational since 2024,</strong>
+        already scoring 100% of conversations across 36 KPIs, with three named AI assistants
+        (CECE, MO, JO) live in production. <span class="hl">£4m and 24 months of R&amp;D already invested.</span>
+        New entrants would need 2+ years just to catch up to where we are today.
+      </p>
+
+      <div class="grid g23" style="gap: 32px;">
+        <div>
+          <h3 class="kicker">What we already own</h3>
+          <ul class="tech-list">
+            <li>Multi-model orchestration engine (voice + chat)</li>
+            <li>Auto-QA scoring 100% of interactions in real time</li>
+            <li>Auto-Coaching live agent copilot</li>
+            <li>Auto-WFM workforce management AI</li>
+            <li>36-KPI performance framework across 6 drivers</li>
+            <li>Multi-region deployment (UK, US, EU, IE)</li>
+            <li>Consumer Duty / FCA compliance built-in</li>
+            <li>Audit-grade observability + PII redaction</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="kicker">What GO adds</h3>
+          <div class="grid g2" style="gap: 14px;">
+            <div class="card t-g">
+              <h3 style="font-size: 14px;">Flexible Human Supply</h3>
+              <p class="body-text">Gig pool (£1.85/hr effective) + employed cohorts (£5–£7/hr) across 6+ source countries. Costs differ by geography &amp; engagement model — platform margin doesn't.</p>
+            </div>
+            <div class="card t-b">
+              <h3 style="font-size: 14px;">Human-Equivalent Hour Pricing</h3>
+              <p class="body-text">Sell the unit BPOs already sell — at AI prices. Y1 £0.75/hr at 40% gross · Y2+ £0.50/hr at 80% gross. No "outcome" disputes. No procurement re-education. Labour passed through.</p>
+            </div>
+            <div class="card t-pu">
+              <h3 style="font-size: 14px;">Pre-Sales Auto-Insights</h3>
+              <p class="body-text">Free deflection audit on any prospect's CC data. Shortens sales cycle from 12 months to 4–8 weeks.</p>
+            </div>
+            <div class="card t-y">
+              <h3 style="font-size: 14px;">AI-Augmented Thin Ops</h3>
+              <p class="body-text">No team leaders. No QA staff. No trainers. No WFM. AI runs scoring, coaching, scheduling, MI — a thin human ops layer absorbed inside the platform margin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 28px;">
+        <strong>A traditional 500-seat BPO employs 50–80 overhead staff.</strong>
+        Team leaders, QA, trainers, WFM, MI. GO runs the same workload with <strong>AI doing 90% of it</strong>
+        and a thin human supervision layer absorbed inside our platform margin.
+        Structural, not incremental — it's why no incumbent can match our 80% at-scale gross margin
+        without rebuilding their entire org from scratch.
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SLIDE 9 — COMPETITION ════════ -->
+  <section class="slide" data-slide="9">
+    <div class="slide-inner">
+      <div class="slide-num">09 <span class="sep">/</span> <span class="label">Competition</span></div>
+      <h2>5× TO 50× <span class="accent">CHEAPER.</span></h2>
+      <p class="lede">
+        Same unit. Same SLAs. <strong>5×–50× cheaper.</strong>
+        Every price below is <strong>per human-equivalent hour</strong> — apples-to-apples against
+        the BPO and CCaaS world. Nobody else has both the AI orchestration layer
+        <em>and</em> the operational ops-automation layer.
+        <span class="hl">Price gets us through the door. Implementation cost keeps us there.</span>
+      </p>
+
+      <div class="price-chart">
+        <div class="price-row hl">
+          <div class="price-name">GO by MOJO · Year 1<span class="desc">Launch price · 40% gross margin</span></div>
+          <div class="price-bar-track">
+            <div class="price-bar-fill y" style="width: 3%;"></div>
+            <span class="bar-label y">£0.75</span>
+          </div>
+          <div class="price-multiplier y">— Y1 —</div>
+        </div>
+        <div class="price-row hl">
+          <div class="price-name">GO by MOJO · Year 2+<span class="desc">At-scale price · 80% gross margin</span></div>
+          <div class="price-bar-track">
+            <div class="price-bar-fill g" style="width: 2%;"></div>
+            <span class="bar-label g">£0.50</span>
+          </div>
+          <div class="price-multiplier g">— BASE —</div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">Amazon Connect + Lex<span class="desc">CCaaS · Per-minute + AWS infra</span></div>
+          <div class="price-bar-track">
+            <div class="price-bar-fill b" style="width: 10%;"></div>
+            <span class="bar-label b">£2.50</span>
+          </div>
+          <div class="price-multiplier">5×</div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">Salesforce AgentForce<span class="desc">CCaaS · Per-conversation pricing</span></div>
+          <div class="price-bar-track">
+            <div class="price-bar-fill y" style="width: 16%;"></div>
+            <span class="bar-label y">£4.00</span>
+          </div>
+          <div class="price-multiplier">8×</div>
+        </div>
+        <div class="price-row">
+          <div class="price-name">Teleperformance / Concentrix<span class="desc">Traditional BPO · Per-seat / per-hour</span></div>
+          <div class="price-bar-track">
+            <div class="price-bar-fill p" style="width: 75%;"></div>
+            <span class="bar-label p">£12 – £25</span>
+          </div>
+          <div class="price-multiplier">24–50×</div>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top: 20px;">
+        <div class="card t-g">
+          <h3 class="kicker">Why CCaaS Can't Match</h3>
+          <p class="body-text">CCaaS pricing assumes the brand owns the agents. Bundle AI + humans + hour-based pricing and their economics
+          collapse — they'd be cannibalising their own license revenue. Pricing models incompatible.</p>
+        </div>
+        <div class="card t-g">
+          <h3 class="kicker">Why BPOs Can't Match</h3>
+          <p class="body-text">A 70% AI deflection means firing 70% of their headcount. The BPO has to choose: defend the
+          revenue or save the company. Most will choose defence — and lose the category.</p>
+        </div>
+      </div>
+
+      <div class="callout p" style="margin-top: 24px;">
+        <strong>The implementation floor.</strong> Even if a competitor could match our price,
+        they can't match the <strong>£200K–500K switching cost</strong> per enterprise client.
+        Once a brand is live on GO, the lock is structural. Price gets us through the door.
+        Switching cost keeps us there.
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SLIDE 10 — UNIT ECONOMICS ════════ -->
+  <section class="slide" data-slide="10">
+    <div class="slide-inner">
+      <div class="slide-num">10 <span class="sep">/</span> <span class="label">5-Year Plan · EV at every inflection</span></div>
+      <h2>£1M IN. <span class="accent-b">£146M OUT.</span></h2>
+      <p class="lede">
+        5 years. 5,000 seat-equivalents. <strong>0.014% of the $110B market.</strong>
+        Y1 launch price <strong>£0.75 per human-equivalent hour</strong> (40% gross). Y2+ <strong>£0.50/hr</strong> (<strong style="color:var(--green);">80% gross</strong>).
+        <span class="hl">Price drops · margin expands</span> as AI inference cost-curve compounds.
+        Breakeven in Year 2. £146M strategic exit in Year 5.
+      </p>
+
+      <div class="grid g4" style="margin-bottom: 28px;">
+        <div class="card kpi t-g">
+          <div class="kpi-lab">Y5 ARR</div>
+          <div class="kpi-val g">£12.2M</div>
+          <div class="kpi-sub">5,000 seats · 70% deflection</div>
+        </div>
+        <div class="card kpi t-g">
+          <div class="kpi-lab">Y5 EBITDA</div>
+          <div class="kpi-val g">£1.0M</div>
+          <div class="kpi-sub">Platform GP £2.4M · 80% gross</div>
+        </div>
+        <div class="card kpi t-y">
+          <div class="kpi-lab">Breakeven</div>
+          <div class="kpi-val y">Y2</div>
+          <div class="kpi-sub">~1,500 seats</div>
+        </div>
+        <div class="card kpi t-b">
+          <div class="kpi-lab">Y5 Enterprise Value</div>
+          <div class="kpi-val b">£146M</div>
+          <div class="kpi-sub">Strategic · 12× ARR</div>
+        </div>
+      </div>
+
+      <h3 class="kicker">5-Year Trajectory · Plan Case · £5/hr Labour Cost · Y1 £0.75 / Y2+ £0.50 Platform Price</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th><th>Seats</th><th>Defl.</th>
+            <th style="text-align:right;">MRR</th>
+            <th style="text-align:right;">ARR</th>
+            <th style="text-align:right;">EBITDA</th>
+            <th style="text-align:right;">EV · Floor</th>
+            <th style="text-align:right;">EV · Strategic</th>
+            <th>Team</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bold">Y1 · M12</td><td>500</td><td>55%</td>
+            <td style="text-align:right;">£152K</td>
+            <td style="text-align:right;">£1.82M</td>
+            <td style="text-align:right;" class="p-text">−£300K</td>
+            <td style="text-align:right;" class="g-text">£7M</td>
+            <td style="text-align:right;" class="b-text">£22M</td>
+            <td>8</td>
+          </tr>
+          <tr>
+            <td class="bold">Y2 · M24</td><td>1,500</td><td>62%</td>
+            <td style="text-align:right;">£364K</td>
+            <td style="text-align:right;">£4.37M</td>
+            <td style="text-align:right;" class="y-text">£50K</td>
+            <td style="text-align:right;" class="g-text">£17M</td>
+            <td style="text-align:right;" class="b-text">£52M</td>
+            <td>15</td>
+          </tr>
+          <tr class="hl-row">
+            <td class="bold g-text">Y3 · M36</td><td class="g-text">2,500</td><td class="g-text">65%</td>
+            <td style="text-align:right;" class="g-text bold">£569K</td>
+            <td style="text-align:right;" class="g-text bold">£6.83M</td>
+            <td style="text-align:right;" class="g-text bold">£350K</td>
+            <td style="text-align:right;" class="g-text bold">£27M</td>
+            <td style="text-align:right;" class="b-text bold">£82M</td>
+            <td>18</td>
+          </tr>
+          <tr>
+            <td class="bold">Y4 · M48</td><td>3,500</td><td>67%</td>
+            <td style="text-align:right;">£762K</td>
+            <td style="text-align:right;">£9.14M</td>
+            <td style="text-align:right;" class="g-text">£650K</td>
+            <td style="text-align:right;" class="g-text">£37M</td>
+            <td style="text-align:right;" class="b-text">£110M</td>
+            <td>22</td>
+          </tr>
+          <tr style="background: rgba(3,171,237,0.18);">
+            <td class="bold b-text">Y5 · M60 · EXIT</td><td class="b-text bold">5,000</td><td class="b-text">70%</td>
+            <td style="text-align:right;" class="b-text bold">£1.01M</td>
+            <td style="text-align:right;" class="b-text bold">£12.15M</td>
+            <td style="text-align:right;" class="b-text bold">£1.0M</td>
+            <td style="text-align:right;" class="g-text bold">£49M</td>
+            <td style="text-align:right;" class="b-text bold">£146M</td>
+            <td>25</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- EV Methodology mini-row -->
+      <div class="grid g2" style="margin-top: 16px; gap: 14px;">
+        <div class="card t-g" style="padding: 16px 20px;">
+          <h3 class="kicker" style="margin-bottom: 6px;">EV Floor · 4× ARR</h3>
+          <p class="body-text" style="font-size: 13px;">
+            The lens a <strong style="color:#fff;">PE roll-up or financial buyer</strong> would apply.
+            Defensible against any growing tech-enabled services business. Floor exit — what GO is worth
+            even if the AI moat is ignored entirely.
+          </p>
+        </div>
+        <div class="card t-b" style="padding: 16px 20px;">
+          <h3 class="kicker" style="margin-bottom: 6px; color: var(--blue);">EV Strategic · 12× ARR</h3>
+          <p class="body-text" style="font-size: 13px;">
+            The lens a <strong style="color:#fff;">strategic BPO acquirer or AI category buyer</strong> applies.
+            Comparables: ServiceNow paid 11× for Element AI · Twilio 8.6× for SendGrid · Salesforce 18× for Slack.
+            GO sits squarely in this band.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 20px;">
+        <strong>Capital-light + labour-cost-neutral.</strong> Tech stack is MOJO-CX (operational · £0 to extend).
+        Agents sourced via gig pool, EOR partners, and partner BPOs on demand — no payroll until there's revenue.
+        Platform margin extracts on every hour; labour cost passes through. <strong>Gross margin expands 40% → 80%</strong>
+        as AI inference costs collapse and volume scales.
+        <span style="display:block; margin-top:10px; font-size:13px; color:var(--faint);">
+          <strong style="color:var(--green);">Capital plan:</strong> £1m bridge now (10% equity) proves GO in production, onboards 3–5 BPO partners as supply, and signs ~500 commercial seats by M12 · <strong style="color:#fff;">£5m Series A in 2027</strong> against Y2 breakeven and the 1,500-seat milestone funds the global rollout.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SLIDE 11 — THE MOAT ════════ -->
+  <section class="slide" data-slide="11">
+    <div class="slide-inner">
+      <div class="slide-num">11 <span class="sep">/</span> <span class="label">Defensibility</span></div>
+      <h2>WHY NOBODY <span class="accent">CATCHES UP.</span></h2>
+      <p class="lede">
+        Not a moat from a feature or a patent.
+        <strong>Five structural advantages, all compounding monthly.</strong>
+        <span class="hl">Every month GO operates, the gap to the nearest competitor widens.</span>
+      </p>
+
+      <!-- 4 standard moat cards -->
+      <div class="moats-grid">
+
+        <div class="moat-card-v2 m-g">
+          <div class="mv-top">
+            <div class="mv-num">01</div>
+            <div class="mv-tag">IMPLEMENTATION<br>FLOOR</div>
+          </div>
+          <h3 class="mv-headline">£500K TO RIP US OUT.</h3>
+          <p class="mv-proof">Per enterprise client. Once live on GO, <strong>no competitor can price their way in</strong> — implementation cost exceeds any pricing difference.</p>
+          <div class="mv-stat">PRICE OPENS THE DOOR · COST LOCKS IT</div>
+        </div>
+
+        <div class="moat-card-v2 m-b">
+          <div class="mv-top">
+            <div class="mv-num">02</div>
+            <div class="mv-tag">DATA NETWORK<br>EFFECT</div>
+          </div>
+          <h3 class="mv-headline">EVERY CALL TRAINS US.</h3>
+          <p class="mv-proof">More clients = better deflection = higher margins = more clients. <strong>Deflection climbs 50% → 70%+</strong> over 18 months. Not replicable by a new entrant.</p>
+          <div class="mv-stat">COMPOUNDS MONTHLY · UNCOPYABLE</div>
+        </div>
+
+        <div class="moat-card-v2 m-pu">
+          <div class="mv-top">
+            <div class="mv-num">03</div>
+            <div class="mv-tag">OPERATIONAL<br>IP</div>
+          </div>
+          <h3 class="mv-headline">ZERO BPO OVERHEAD.</h3>
+          <p class="mv-proof">Auto-QA + Auto-Coaching + Auto-WFM — the full automation stack. <strong>Replaces 50–80 ops staff per 500 seats.</strong> Built on MOJO-CX. Not off-the-shelf.</p>
+          <div class="mv-stat">2+ YEARS FOR ANYONE TO MATCH</div>
+        </div>
+
+        <div class="moat-card-v2 m-y">
+          <div class="mv-top">
+            <div class="mv-num">04</div>
+            <div class="mv-tag">PRICE<br>FLOOR</div>
+          </div>
+          <h3 class="mv-headline">50P · BELOW EVERY COGS.</h3>
+          <p class="mv-proof">AgentForce: <strong>8×</strong> more. Amazon Connect: <strong>5×</strong> more. Traditional BPO: <strong>24–50×</strong> more. Nobody undercuts the multi-model architecture.</p>
+          <div class="mv-stat">UNDERPRICEABLE BY DESIGN</div>
+        </div>
+
+      </div>
+
+      <!-- 5th featured moat — Margin Expansion -->
+      <div class="moat-feature">
+        <div class="mf-num">05</div>
+        <div class="mf-content">
+          <div class="mf-tag">MARGIN EXPANSION <span class="new-pill">NEW</span></div>
+          <h3 class="mf-headline">40% → 80% GROSS. WHILE THE PRICE DROPS.</h3>
+          <p class="mf-proof">
+            Y1 £0.75/hr sell price at 40% gross. Y2+ £0.50/hr at <strong>80% gross</strong> — price drops while margin expands, because AI inference costs collapse faster.
+            <strong>Labour-cost neutral on top:</strong> wages double in Manila, our margin doesn't move — labour passes through.
+            Every other BPO is one wage hike away from a margin call. We aren't.
+          </p>
+        </div>
+        <div class="mf-stat-box">
+          <div class="mf-stat-num">40% → 80%</div>
+          <div class="mf-stat-lab">GROSS MARGIN · Y1 → Y2+</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Stack them together.</strong> Floor traps clients in.
+        Network compounds margins. IP eliminates overhead.
+        Price undercuts everyone. Labour neutrality survives any storm.
+        <strong style="color: var(--green);">Five forces, all compounding, none replicable.</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SLIDE 12 — USE OF FUNDS ════════ -->
+  <section class="slide" data-slide="12">
+    <div class="slide-inner">
+      <div class="slide-num">12 <span class="sep">/</span> <span class="label">Use of Funds</span></div>
+      <h2>£1M BRIDGE. <span class="accent">TWO ROADS.</span></h2>
+      <p class="lede">
+        <strong>£1m bridge at £10m post · 10% equity</strong> from our existing investor base.
+        Half proves the GO tech in production and onboards the BPO supply network.
+        Half drives commercial launch.
+        <span class="hl">De-risk both sides of the marketplace before Series A. £5m Series A in 2027 funds acceleration, not survival.</span>
+      </p>
+
+      <div class="funds-bar">
+        <div class="funds-seg wc" style="flex: 0.50;">£500K<span class="pc">GO PROOF + BPO SUPPLY · 50%</span></div>
+        <div class="funds-seg sales" style="flex: 0.20;">£200K<span class="pc">GO SALES · 20%</span></div>
+        <div class="funds-seg viral" style="flex: 0.20;">£200K<span class="pc">GO MARKETING · 20%</span></div>
+        <div class="funds-seg cont" style="flex: 0.10;">£100K<span class="pc">WC + RESERVE · 10%</span></div>
+      </div>
+
+      <div class="grid g2" style="gap: 16px;">
+        <div class="card t-pu">
+          <h3 class="kicker">£500K · GO Proof &amp; BPO Supply Network</h3>
+          <h3 style="font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 2px; margin-bottom: 10px;">PROVE THE TECH · BUILD THE SUPPLY SIDE</h3>
+          <p class="body-text">
+            <strong style="color:#fff;">Prove GO in production on our existing MOJO 1.0 base</strong> — battle-tested AI orchestration,
+            real deflection data, audit-ready case studies before any GO commercial bake-off.
+            In parallel, <strong style="color:#fff;">onboard 3–5 BPO partners</strong> onto the GO platform as resource providers
+            (gig + employed cohorts across 6 source countries). When commercial demand lands, the supply side is already live.
+          </p>
+        </div>
+        <div class="card t-b">
+          <h3 class="kicker">£200K · GO Sales Launch</h3>
+          <h3 style="font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 2px; margin-bottom: 10px;">2–3 SENIOR SELLERS · BPO PROCUREMENT EXPERTS</h3>
+          <p class="body-text">
+            UK + US senior AEs with BPO procurement networks. £150K OTE per head, fully variable.
+            Target: 500 seats sold by M12. Lean and surgical — no SDR layer until inbound demand
+            from marketing makes one necessary.
+          </p>
+        </div>
+        <div class="card t-g">
+          <h3 class="kicker">£200K · GO Viral Marketing Launch</h3>
+          <h3 style="font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 2px; margin-bottom: 10px;">PROVOCATIVE CATEGORY CREATION</h3>
+          <p class="body-text">
+            "Traditional BPO is dead" campaign. Owned newsroom, founder-led LinkedIn provocation,
+            podcast tour (20+ shows), CCaaS conference disruption stunts, leaked "deflection audits"
+            of named brands. Goal: GO becomes the verb. Inbound &gt; outbound.
+          </p>
+        </div>
+        <div class="card t-y">
+          <h3 class="kicker">£100K · Working Capital + Reserve</h3>
+          <h3 style="font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 2px; margin-bottom: 10px;">AGENT FLOAT + CONTINGENCY</h3>
+          <p class="body-text">
+            Funds agent payroll on 30-day client terms (so we never gate growth on receivables).
+            Reserve for legal, EOR onboarding, and any unforeseen launch costs.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 24px;">
+        <strong>Bridge → Series A. Both sides of the marketplace de-risked.</strong>
+        By the time we approach Series A: <strong style="color:#fff;">GO tech is proven in production</strong>
+        (MOJO 1.0 base as the live beta), <strong style="color:#fff;">3–5 BPO partners are onboarded</strong>
+        as resource providers, and <strong style="color:#fff;">~500 commercial seats are signed</strong>.
+        <strong style="color:var(--green);">2027 Series A (£5m) funds the global rollout</strong> against Y2 breakeven and the 1,500-seat milestone —
+        sized to accelerate, not survive.
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SLIDE 13 — ASYMMETRIC UPSIDE ════════ -->
+  <section class="slide" data-slide="13">
+    <div class="slide-inner">
+      <div class="slide-num">13 <span class="sep">/</span> <span class="label">The Bet</span></div>
+      <h2>ASYMMETRIC. <span class="accent">15× TO 150×.</span></h2>
+      <p class="lede">
+        This isn't a venture bet on an idea. It's a <strong>£1m bridge into a working business</strong>
+        with audited COGS, operational tech, a labour-cost-neutral margin model, and a category waiting to be named —
+        <strong style="color:#fff;">selling the unit BPOs already sell</strong>, at AI prices.
+        <span class="hl">The only question is when — and at what multiple — you exit.</span>
+      </p>
+
+      <!-- THE BET — money in vs money out -->
+      <div class="bet-flow">
+        <div class="bet-side bet-in">
+          <div class="bet-tag">YOU PUT IN</div>
+          <div class="bet-num">£1M</div>
+          <div class="bet-cap">Bridge · 10% equity · £10m post · Series A 2027 (pro-rata)</div>
+        </div>
+        <div class="bet-arrow">
+          <div class="bet-arrow-line"></div>
+          <div class="bet-arrow-label">5 YEARS</div>
+        </div>
+        <div class="bet-side bet-out">
+          <div class="bet-tag">YOU TAKE OUT</div>
+          <div class="bet-num">£15M&nbsp;–&nbsp;£150M</div>
+          <div class="bet-cap">15× plan · 50× premium · 150× category · 10% retained pro-rata</div>
+        </div>
+      </div>
+
+      <!-- Multiples row -->
+      <div class="big-stat-row">
+        <div class="big-stat" style="border-color: rgba(255,199,40,0.4); background: linear-gradient(135deg, rgba(255,199,40,0.06), transparent);">
+          <div class="lab">Y5 plan exit</div>
+          <div class="val" style="color: var(--yellow);">15×</div>
+          <div class="desc">£146M strategic · 12× ARR · 10% of company</div>
+        </div>
+        <div class="big-stat" style="border-color: rgba(189,130,255,0.5); background: linear-gradient(135deg, rgba(189,130,255,0.08), transparent); transform: scale(1.02);">
+          <div class="lab">AI-premium re-rating</div>
+          <div class="val" style="color: var(--purple);">50×</div>
+          <div class="desc">£500M · 40× ARR · category re-rate · 10% retained</div>
+        </div>
+        <div class="big-stat" style="border-color: rgba(3,171,237,0.5); background: linear-gradient(135deg, rgba(3,171,237,0.08), transparent);">
+          <div class="lab">Category-defining exit</div>
+          <div class="val" style="color: var(--blue);">150×</div>
+          <div class="desc">£1.5B · unicorn outcome · GO owns the category</div>
+        </div>
+      </div>
+
+      <!-- Why the downside is bounded -->
+      <div class="grid g4" style="margin-top: 8px;">
+        <div class="card t-g" style="text-align:center;">
+          <div style="font-family:'Outfit', sans-serif; font-weight: 900; font-size: 36px; letter-spacing: -0.02em; color: var(--green); line-height:1;">TECH</div>
+          <div class="kpi-sub" style="margin-top: 6px;">Built · live · paid for</div>
+        </div>
+        <div class="card t-g" style="text-align:center;">
+          <div style="font-family:'Outfit', sans-serif; font-weight: 900; font-size: 36px; letter-spacing: -0.02em; color: var(--green); line-height:1;">COGS</div>
+          <div class="kpi-sub" style="margin-top: 6px;">Board-audited · 80% gross at scale</div>
+        </div>
+        <div class="card t-g" style="text-align:center;">
+          <div style="font-family:'Outfit', sans-serif; font-weight: 900; font-size: 36px; letter-spacing: -0.02em; color: var(--green); line-height:1;">MARKET</div>
+          <div class="kpi-sub" style="margin-top: 6px;">$110B · 8% YoY · uncontested</div>
+        </div>
+        <div class="card t-g" style="text-align:center;">
+          <div style="font-family:'Outfit', sans-serif; font-weight: 900; font-size: 36px; letter-spacing: -0.02em; color: var(--green); line-height:1;">TEAM</div>
+          <div class="kpi-sub" style="margin-top: 6px;">Already in market · shipping</div>
+        </div>
+      </div>
+
+      <div class="callout p" style="margin-top: 20px;">
+        <strong>The real risk isn't losing the £1m.</strong> The real risk is sitting it out
+        while someone else funds the only team that can ship this — and watching a $110B category
+        get claimed without you.
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SLIDE 14 — CLOSE ════════ -->
+  <section class="slide" data-slide="14">
+    <div class="slide-inner" style="justify-content: center;">
+      <div class="slide-num">14 <span class="sep">/</span> <span class="label">The Ask</span></div>
+      <h2>LET'S <span class="accent">GO.</span></h2>
+      <p class="lede" style="max-width: 920px;">
+        You backed the tech. You watched it ship. You audited the COGS.
+        <strong>Now back the category.</strong>
+        £1m. 12 months. From SaaS-as-a-product to <span class="hl">Service-as-a-Software</span> —
+        and from a working business into a <strong style="color:#fff;">$110B BPO killer.</strong>
+      </p>
+
+      <div class="grid g3" style="margin: 32px 0;">
+        <div class="card kpi t-g">
+          <div class="kpi-lab">The Round</div>
+          <div class="kpi-val g">£1M</div>
+          <div class="kpi-sub">Bridge · 10% · £10m post</div>
+        </div>
+        <div class="card kpi t-b">
+          <div class="kpi-lab">The Mission</div>
+          <div class="kpi-val b">GO</div>
+          <div class="kpi-sub">Launch the new category</div>
+        </div>
+        <div class="card kpi t-y">
+          <div class="kpi-lab">The Window</div>
+          <div class="kpi-val y">12M</div>
+          <div class="kpi-sub">To breakeven · 500 seats</div>
+        </div>
+      </div>
+
+      <div class="close-cta">
+        <div class="head">THE FIRST AI-NATIVE BPO.<br><span class="accent">THE LAST BPO.</span></div>
+        <div class="sub">
+          Tech: <strong style="color:#fff;">built.</strong>
+          COGS: <strong style="color:#fff;">validated.</strong>
+          Market: <strong style="color:#fff;">waiting.</strong>
+          <br><strong style="color:var(--green);">Traditional BPO is dead.</strong>
+          <strong style="color:var(--blue);">Service-as-a-Software is inevitable.</strong>
+          <strong style="color:var(--pink);">Uber for Contact Centres is here.</strong>
+          <br>The only thing between MOJO and a category-defining exit is the sales motion this £1m unlocks.
+          <br><br><strong style="color: var(--green); font-size: 18px; letter-spacing: 1px;">Let's go.</strong>
+        </div>
+      </div>
+
+      <div class="close-logo-row">
+        <span class="pwd">Powered by</span>
+        <svg class="mojo-logo" aria-label="MOJO"><use href="#mojo-logo"/></svg>
+      </div>
+
+      <div style="margin-top: 24px; text-align: center; font-family: 'JetBrains Mono'; font-size: 11px; letter-spacing: 2.5px; color: var(--faint); text-transform: uppercase;">
+        jimmy@mojo.cx · mojo-cx.com · May 2026
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ==================== NAV FOOTER ==================== -->
+<div class="deck-nav">
+  <button class="nav-btn" id="prevBtn">← Prev</button>
+  <div class="dots" id="dots"></div>
+  <div style="display:flex; align-items:center; gap: 20px;">
+    <span class="slide-counter"><span id="cur">01</span> <span>/ 14</span></span>
+    <button class="nav-btn" id="nextBtn">Next →</button>
+  </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+const dotsContainer = document.getElementById('dots');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const curEl = document.getElementById('cur');
+let idx = 0;
+
+// Build dots
+for (let i = 0; i < total; i++) {
+  const d = document.createElement('span');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => go(i));
+  dotsContainer.appendChild(d);
+}
+const dots = document.querySelectorAll('.dot');
+
+function go(n) {
+  if (n < 0 || n >= total) return;
+  slides[idx].classList.remove('active');
+  if (n < idx) slides[idx].classList.add('prev');
+  else slides[idx].classList.remove('prev');
+  dots[idx].classList.remove('active');
+  idx = n;
+  slides[idx].classList.add('active');
+  slides[idx].classList.remove('prev');
+  dots[idx].classList.add('active');
+  curEl.textContent = String(idx + 1).padStart(2, '0');
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === total - 1;
+  slides[idx].scrollTop = 0;
+}
+
+prevBtn.addEventListener('click', () => go(idx - 1));
+nextBtn.addEventListener('click', () => go(idx + 1));
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(idx + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(idx - 1); }
+  if (e.key === 'Home') { e.preventDefault(); go(0); }
+  if (e.key === 'End') { e.preventDefault(); go(total - 1); }
+});
+
+// Touch swipe
+let touchStartX = 0;
+document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 60) go(dx < 0 ? idx + 1 : idx - 1);
+}, { passive: true });
+
+prevBtn.disabled = true;
+</script>
+</body>
+</html>
